@@ -161,6 +161,10 @@ main{padding:30px 0 60px}.row{justify-content:space-between;flex-wrap:wrap}.wrap
 .home-exam-row>summary:hover,.home-exam-row>summary:focus-visible{background:#ffffff0b}
 .home-practice{display:grid;gap:10px;padding:14px 16px;border-top:1px solid var(--group-color)}
 .home-practice button{background:#172742;color:#e3efff}
+
+.practice-setup fieldset{border:1px solid var(--edge);border-radius:12px;padding:14px;min-width:0}
+.daily-word-list{max-height:240px;overflow:auto;display:grid;gap:5px;margin-top:10px}
+.daily-word-list label{display:flex;align-items:center;gap:8px;padding:4px 8px}
 </style>
 <header><nav><strong dir="ltr"><i>Q</i> Quiz<span>Up</span></strong><div id="tabs"></div><button id="sound" aria-label="הפעלה וכיבוי של צלילים"></button><button type="button" id="profile-button" aria-label="ניהול פרופיל"></button><span class="avatar"></span></nav></header>
 <main></main><dialog></dialog><div id="celebration" aria-hidden="true"></div>
@@ -870,10 +874,62 @@ function diff(h=exam.history){
  return n?(n>0?'עלייה':'ירידה')+' של '+Math.abs(n)+' נקודות אחוז מהתרגול הקודם':'אותו דיוק כמו בתרגול הקודם'
 }
 function medals(){return [['🚀','תרגול ראשון',data.list.some(e=>e.history.length)],['🎯','תרגול מושלם',data.list.some(e=>e.history.some(h=>h.score===100))],['⚡','חמש תשובות בדקה',data.list.some(e=>e.best>=5)],['🏅','הגעה לרמה 2',Math.max(level(),previousLevel())>1]]}
+ function practiceMenu(){
+  const recommended=new Set(plan().map(x=>x.w))
+  const hasContext=exam.words.some(x=>x.context)
+  page(`<section class="box stack practice-setup"><div class="row"><h1>בחירת תרגול יומי</h1>
+   <button type="button" onclick="home()">חזרה לבית</button></div><h2>${esc(exam.name)}</h2>
+   <p>בחרו סוג תרגול, מילים וזמן. אפשר גם להתחיל תרגול אמריקאי ישירות.</p>
+   <div class="wrap"><button type="button" onclick="multiple(exam.words,false)">אמריקאי מאנגלית לעברית</button>
+   <button type="button" onclick="multiple(exam.words,true)">אמריקאי מעברית לאנגלית</button>
+   <button type="button" onclick="multiple(exam.words,'mixed')">אמריקאי מעורב</button>
+   <button type="button" onclick="start(true)">אתגר 60 שניות</button></div>
+   ${exam.pausedTests?.daily?'<button type="button" id="resume-daily">המשך תרגול יומי שמור</button>':''}
+   <form id="daily-setup" class="stack"><fieldset><legend>סוגי שאלות בתרגול היומי</legend>
+    <div class="wrap"><label><input type="checkbox" name="kind" value="he" checked> כתיבת פירוש</label>
+    <label><input type="checkbox" name="kind" value="en" checked> כתיבת מילה באנגלית</label>
+    <label><input type="checkbox" name="kind" value="context" ${hasContext?'checked':'disabled'}> השלמת משפטים</label></div>
+   </fieldset><label>משך התרגול <select name="minutes"><option value="0">ללא הגבלת זמן</option>
+    <option value="5">5 דקות</option><option value="10" selected>10 דקות</option><option value="20">20 דקות</option></select></label>
+   <fieldset><legend>בחירת מילים</legend><div class="wrap">
+    <button type="button" onclick="dailyWords('recommended')">המילים המומלצות</button>
+    <button type="button" onclick="dailyWords('all')">בחירת הכול</button>
+    <button type="button" onclick="dailyWords('none')">ניקוי בחירה</button></div>
+    <div class="daily-word-list">${exam.words.map((x,i)=>`<label><input type="checkbox" name="word" value="${i}" ${recommended.has(x.w)?'checked':''}>
+     <bdi>${esc(x.w)}</bdi> · ${esc(x.he)}</label>`).join('')}</div>
+   </fieldset><p id="daily-error" class="bad" role="alert"></p><button class="primary">התחלת התרגול שבחרתי</button></form></section>`)
+  if($('#resume-daily'))$('#resume-daily').onclick=()=>resumeTest('daily')
+  $('#daily-setup').onsubmit=event=>{
+   event.preventDefault()
+   const form=new FormData(event.currentTarget), kinds=form.getAll('kind')
+   const words=form.getAll('word').map(i=>exam.words[+i]).filter(Boolean)
+   const questions=dailyQuestions(words,kinds)
+   if(!kinds.length||!questions.length){$('#daily-error').textContent='יש לבחור מילים וסוג שאלות מתאים.';return}
+   if(exam.pausedTests?.daily&&!confirm('תרגול יומי שמור יוחלף בעת שמירת התרגול החדש. להמשיך?'))return
+   const minutes=+form.get('minutes')
+   session={key:'daily',questions:shuffle(questions),results:[],end:minutes?Date.now()+minutes*60000:undefined}
+   ask()
+  }
+ }
+ function dailyWords(mode){
+  const recommended=new Set(plan().map(x=>x.w))
+  document.querySelectorAll('#daily-setup input[name=word]').forEach(el=>{
+   el.checked=mode==='all'||(mode==='recommended'&&recommended.has(exam.words[+el.value].w))
+  })
+ }
+ function dailyQuestions(words,kinds){
+  const bank=shuffle(words.filter(x=>x.context).map(x=>x.w))
+  return words.flatMap((x,i)=>[
+   ...(kinds.includes('he')?[{x,prompt:x.w,answer:x.he,mode:'כתוב את הפירוש בעברית',he:true}]:[]),
+   ...(kinds.includes('en')?[{x,prompt:x.he,answer:x.w,mode:'כתוב את המילה באנגלית',spell:true}]:[]),
+   ...(kinds.includes('context')&&x.context?[{x,mode:'השלם את המשפט בצורה המתאימה',bank,
+    ...sentence(x,exam.times[i%exam.times.length])}]:[])
+  ])
+ }
  function launchPractice(i,mode){
   if(!data.list[i])return
   data.index=i;exam=data.list[i];save()
-  if(mode==='daily')start()
+ if(mode==='daily')exam.dictation||exam.idioms?start():practiceMenu()
   else if(mode==='timed')start(true)
   else if(mode==='sample')prepareSampleExam()
   else if(mode==='translate')multiple(exam.words,false)
@@ -911,7 +967,7 @@ function medals(){return [['🚀','תרגול ראשון',data.list.some(e=>e.hi
  <h2>${esc(exam.name)}</h2><p>${dateText(exam.date)} &nbsp; • &nbsp; ${n} מילים</p>
  <div class="progress"><div class="row"><b>התקדמות במילים</b><span>${k} מתוך ${n}</span></div>${bar(k/n*100)}</div>
  <div class="wrap">${pausedTestButtons()}</div>
- ${exam.idioms?'<button class="primary" onclick="start()">▶ התחלת מבחן אמריקאי בניבים וביטויים</button>':exam.dictation?`<button class="primary" onclick="start()">▶ &nbsp; התחלת הכתבה ב${dictationLanguages[exam.dictation]}</button>`:`<button class="primary" onclick="start()">▶ &nbsp; התחלת תרגול יומי</button> <small> &nbsp; כ־10 דקות</small>
+  ${exam.idioms?'<button class="primary" onclick="start()">▶ התחלת מבחן אמריקאי בניבים וביטויים</button>':exam.dictation?`<button class="primary" onclick="start()">▶ &nbsp; התחלת הכתבה ב${dictationLanguages[exam.dictation]}</button>`:`<button class="primary" onclick="practiceMenu()">▶ &nbsp; בחירת תרגול יומי</button> <small> &nbsp; בחירת מילים וסוג שאלות</small>
  <div class="quiz-directions">
  <b>תרגול אמריקאי</b>
  <div class="wrap"><button class="active" onclick="multiple()">מאנגלית לעברית</button>
@@ -1339,7 +1395,8 @@ function ask(){
   }
   form.prepend(grid)
   }
-  if(s.bonus||(!s.multiple&&!s.dictation)){timer=setInterval(tick,200);tick()}
+  if(Number.isFinite(s.end)){timer=setInterval(tick,200);tick()}
+  else $('#clock').textContent='ללא הגבלת זמן'
  if(!session)return
  if(!s.multiple){
   $('#answer').value=s.pendingAnswer||''
