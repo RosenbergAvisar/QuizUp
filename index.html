@@ -165,6 +165,13 @@ main{padding:30px 0 60px}.row{justify-content:space-between;flex-wrap:wrap}.wrap
 .practice-setup fieldset{border:1px solid var(--edge);border-radius:12px;padding:14px;min-width:0}
 .daily-word-list{max-height:240px;overflow:auto;display:grid;gap:5px;margin-top:10px}
 .daily-word-list label{display:flex;align-items:center;gap:8px;padding:4px 8px}
+
+.home-exam-panel{border-top:1px solid var(--group-color);border-radius:0;padding:24px;min-width:0}
+.home-exam-panel .progress{width: min(100%, 560px)}
+.home-exam-panel .primary{margin-top:8px}
+.home-exam-panel .quiz-directions{max-width:100%}
+.dashboard-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+@media(max-width:610px){.home-exam-panel{padding:16px;background-size:32% auto,cover}.home-exam-panel h2{font-size:23px}}
 </style>
 <header><nav><strong dir="ltr"><i>Q</i> Quiz<span>Up</span></strong><div id="tabs"></div><button id="sound" aria-label="הפעלה וכיבוי של צלילים"></button><button type="button" id="profile-button" aria-label="ניהול פרופיל"></button><span class="avatar"></span></nav></header>
 <main></main><dialog></dialog><div id="celebration" aria-hidden="true"></div>
@@ -851,7 +858,7 @@ function pausedTestButtons(){
  return Object.keys(exam.pausedTests||{}).filter(key=>Object.hasOwn(savedTestLabels,key))
   .map(key=>`<button onclick="resumeTest('${key}')">המשך ${savedTestLabels[key]}</button>`).join('')
 }
-function plan(){
+function planFor(exam){
  let pool=exam.words.filter(x=>!exam.seen.includes(x.w))
  if(!pool.length)pool=exam.words.filter(x=>exam.wrong.includes(x.w))
  if(!pool.length){
@@ -860,6 +867,7 @@ function plan(){
  }
  return pool.slice(0,Math.min(10,Math.max(4,Math.ceil(pool.length/Math.max(1,days(exam))))))
 }
+function plan(){return planFor(exam)}
 function chart(){
  const scores=exam.history.slice(-8),pts=scores.map((x,i)=>[45+i*515/Math.max(scores.length-1,1),129-x.score*1.09])
  return `<svg class="chart" viewBox="0 0 590 155" preserveAspectRatio="none" direction="ltr">
@@ -937,47 +945,45 @@ function medals(){return [['🚀','תרגול ראשון',data.list.some(e=>e.hi
   else if(mode==='mixed')multiple(exam.words,'mixed')
   else if(mode.startsWith('resume-'))resumeTest(mode.slice(7))
  }
- function homeUpcoming(){
-  const upcoming=data.list.map((e,i)=>({e,i})).filter(({e})=>days(e)>=0)
-   .sort((a,b)=>a.e.date.localeCompare(b.e.date)||a.e.name.localeCompare(b.e.name,'he'))
-  return `<section class="home-upcoming"><div class="row"><h2>המבחנים הקרובים</h2><button type="button" onclick="exams(false)">כל המבחנים ←</button></div>
-   ${upcoming.length?upcoming.slice(0,5).map(({e,i})=>{
-    const status=examStatus(e),label=examGroups.find(([key])=>key===status)[1]
-   const modes=e.idioms?[['daily','מבחן אמריקאי בניבים'],['timed','אתגר 60 שניות']]:
-    e.dictation?[['daily','הכתבה'],['timed','הכתבה ב־60 שניות']]:
-    [['daily','תרגול יומי'],['translate','אמריקאי מאנגלית לעברית'],['reverse','אמריקאי מעברית לאנגלית'],
-     ['mixed','אמריקאי מעורב'],['timed','אתגר 60 שניות'],['sample','מבחן לדוגמה']]
-   const paused=Object.keys(e.pausedTests||{}).filter(key=>Object.hasOwn(savedTestLabels,key))
-   const action=(key,text)=>`<button type="button" onclick="launchPractice(${i},'${key}')">${text}</button>`
-   return `<details class="home-exam-row group-${status}"><summary><div>
-    <span class="home-exam-date"><span class="group-dot"></span>${label}</span>
-    <h3>${esc(e.name)}</h3><small>${dateText(e.date)} • ${e.words.length} מילים</small></div></summary>
-    <div class="home-practice"><b>בחירת סוג תרגול</b><div class="wrap">${modes.map(([key,text])=>action(key,text)).join('')}
-    ${paused.map(key=>action('resume-'+key,'המשך '+savedTestLabels[key])).join('')}</div></div></details>`
-   }).join(''):'<p>אין מבחנים קרובים כרגע.</p>'}
-   ${upcoming.length>5?`<small>ועוד ${upcoming.length-5} מבחנים ברשימה המלאה</small>`:''}</section>`
+function homeExamPanel(e,i){
+ const n=e.words.length,k=e.seen.length,words=planFor(e)
+ const paused=Object.keys(e.pausedTests||{}).filter(key=>Object.hasOwn(savedTestLabels,key))
+ const action=(key,text,primary=false)=>`<button type="button" class="${primary?'primary':''}" onclick="launchPractice(${i},'${key}')">${text}</button>`
+ return `<div class="hero home-exam-panel"><div class="tag">◷ &nbsp; ${remaining(e)}</div>
+ <h2>${esc(e.name)}</h2><p>${dateText(e.date)} • ${n} מילים</p>
+ <div class="progress"><div class="row"><b>התקדמות במילים</b><span>${k} מתוך ${n}</span></div>${bar(n?k/n*100:0)}</div>
+ <div class="wrap">${paused.map(key=>action('resume-'+key,'המשך '+savedTestLabels[key])).join('')}</div>
+ ${e.idioms||e.dictation?action('daily',e.idioms?'▶ מבחן אמריקאי בניבים וביטויים':'▶ התחלת הכתבה ב'+dictationLanguages[e.dictation],true):`
+ ${action('daily','▶ בחירת תרגול יומי',true)} <small>בחירת מילים וסוג שאלות</small>
+ <div class="quiz-directions"><b>תרגול אמריקאי</b><div class="wrap">
+ ${action('translate','מאנגלית לעברית')}${action('reverse','מעברית לאנגלית')}${action('mixed','אמריקאי מעורב')}</div></div>
+ <div class="wrap" style="margin-top:12px">${action('sample','הכנת מבחן לדוגמה')}${action('timed','אתגר 60 שניות')}</div>
+ <details style="margin-top:15px"><summary>המילים להיום (${words.length})</summary>
+ ${words.map(x=>`<div class="item"><div class="wrap"><bdi>${esc(x.w)}</bdi>${speakButton(x.w)}</div>
+ ${exampleFor(x)?`<p dir="ltr">${esc(exampleFor(x))}</p>`:''}</div>`).join('')}</details>`}</div>`
+}
+function homeUpcoming(){
+ const upcoming=data.list.map((e,i)=>({e,i})).filter(({e})=>days(e)>=0)
+  .sort((a,b)=>a.e.date.localeCompare(b.e.date)||a.e.name.localeCompare(b.e.name,'he'))
+ const card=({e,i})=>{
+  const status=examStatus(e),label=examGroups.find(([key])=>key===status)[1]
+  return `<details name="home-exam" class="home-exam-row group-${status}"><summary><div>
+   <span class="home-exam-date"><span class="group-dot"></span>${label}</span>
+   <h3>${esc(e.name)}</h3><small>${dateText(e.date)} • ${e.words.length} מילים</small></div></summary>
+   ${homeExamPanel(e,i)}</details>`
  }
- function home(){
+ const selected=data.list[data.index]
+ return `<section class="home-upcoming"><div class="row"><h2>המבחנים הקרובים</h2><button type="button" onclick="exams(false)">כל המבחנים ←</button></div>
+ ${upcoming.length?upcoming.slice(0,5).map(card).join(''):'<p>אין מבחנים קרובים כרגע.</p>'}
+ ${upcoming.length>5?`<small>ועוד ${upcoming.length-5} מבחנים ברשימה המלאה</small>`:''}</section>
+ ${selected&&!upcoming.slice(0,5).some(({i})=>i===data.index)?`<section class="home-upcoming"><h2>המבחן הנבחר</h2>${card({e:selected,i:data.index})}</section>`:''}`
+}
+function home(){
  calendarMode=false
-  if(!exam)return page(`<section class="row"><h1>נתחיל במבחן הראשון?</h1>${newButton}</section>${homeUpcoming()}`)
- const n=exam.words.length,k=exam.seen.length
-  page(`<div class="row"><div><h1>היי ${currentProfile.id==='default'&&currentProfile.name==='הפרופיל שלי'?'':esc(currentProfile.name)+' '}👋</h1><p>מה נלמד היום?</p></div>${newButton}</div>
-  ${homeUpcoming()}
-  <div class="grid"><section class="hero"><div class="tag">◷ &nbsp; ${remaining(exam)}</div>
- <h2>${esc(exam.name)}</h2><p>${dateText(exam.date)} &nbsp; • &nbsp; ${n} מילים</p>
- <div class="progress"><div class="row"><b>התקדמות במילים</b><span>${k} מתוך ${n}</span></div>${bar(k/n*100)}</div>
- <div class="wrap">${pausedTestButtons()}</div>
-  ${exam.idioms?'<button class="primary" onclick="start()">▶ התחלת מבחן אמריקאי בניבים וביטויים</button>':exam.dictation?`<button class="primary" onclick="start()">▶ &nbsp; התחלת הכתבה ב${dictationLanguages[exam.dictation]}</button>`:`<button class="primary" onclick="practiceMenu()">▶ &nbsp; בחירת תרגול יומי</button> <small> &nbsp; בחירת מילים וסוג שאלות</small>
- <div class="quiz-directions">
- <b>תרגול אמריקאי</b>
- <div class="wrap"><button class="active" onclick="multiple()">מאנגלית לעברית</button>
- <button class="active" onclick="multiple(exam.words,true)">מעברית לאנגלית</button>
- <button class="active" onclick="multiple(exam.words,'mixed')">תרגול מעורב</button></div></div>
- <div style="margin-top:12px"><button onclick="prepareSampleExam()">הכנת מבחן לדוגמה</button></div>
- <details style="margin-top:15px"><summary>המילים להיום (${plan().length})</summary>
- ${plan().map(x=>`<div class="item"><div class="wrap"><bdi>${esc(x.w)}</bdi>${speakButton(x.w)}</div>
- ${exampleFor(x)?`<p dir="ltr">${esc(exampleFor(x))}</p>`:''}</div>`).join('')}</details>`}</section>
- <section class="level"><div class="row"><h2>הרמה שלי</h2><div class="symbol">🏆</div></div>
+ if(!exam)return page(`<section class="row"><h1>נתחיל במבחן הראשון?</h1>${newButton}</section>${homeUpcoming()}`)
+ page(`<div class="row"><div><h1>היי ${currentProfile.id==='default'&&currentProfile.name==='הפרופיל שלי'?'':esc(currentProfile.name)+' '}👋</h1><p>מה נלמד היום?</p></div>${newButton}</div>
+ ${homeUpcoming()}
+ <div class="grid dashboard-grid"> <section class="level"><div class="row"><h2>הרמה שלי</h2><div class="symbol">🏆</div></div>
  <div><div class="row"><b class="big">רמה ${level()}</b><span>${data.xp} נקודות</span></div>${bar(levelProgress()/pointsPerLevel*100)}<small>עוד ${pointsPerLevel-levelProgress()} נקודות לרמה הבאה</small></div>
  <div class="medals">${medals().map(([icon,title,on])=>`<div title="${title}" class="symbol ${on?'':'locked'}">${icon}</div>`).join('')}<button class="plain" onclick="awards()">הכול ←</button></div></section>
  <section><div class="row"><h2>ההתקדמות שלי</h2><small>דיוק בתרגולים</small></div>${chart()}<small>${diff()}</small></section>
