@@ -152,6 +152,15 @@ main{padding:30px 0 60px}.row{justify-content:space-between;flex-wrap:wrap}.wrap
 .profile-dialog form,.profile-list{display:grid;gap:10px}
 .profile-dialog input{display:block;width:100%;margin-top:5px}
 .profile-entry{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#172742;padding:10px;border-radius:12px}
+
+.home-exam-row{display:block;padding:0;overflow:hidden}
+.home-exam-row>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;list-style:none;cursor:pointer;color:inherit}
+.home-exam-row>summary::-webkit-details-marker{display:none}
+.home-exam-row>summary::after{content:"⌄";font-size:24px;color:var(--group-color)}
+.home-exam-row[open]>summary::after{content:"⌃"}
+.home-exam-row>summary:hover,.home-exam-row>summary:focus-visible{background:#ffffff0b}
+.home-practice{display:grid;gap:10px;padding:14px 16px;border-top:1px solid var(--group-color)}
+.home-practice button{background:#172742;color:#e3efff}
 </style>
 <header><nav><strong dir="ltr"><i>Q</i> Quiz<span>Up</span></strong><div id="tabs"></div><button id="sound" aria-label="הפעלה וכיבוי של צלילים"></button><button type="button" id="profile-button" aria-label="ניהול פרופיל"></button><span class="avatar"></span></nav></header>
 <main></main><dialog></dialog><div id="celebration" aria-hidden="true"></div>
@@ -861,15 +870,34 @@ function diff(h=exam.history){
  return n?(n>0?'עלייה':'ירידה')+' של '+Math.abs(n)+' נקודות אחוז מהתרגול הקודם':'אותו דיוק כמו בתרגול הקודם'
 }
 function medals(){return [['🚀','תרגול ראשון',data.list.some(e=>e.history.length)],['🎯','תרגול מושלם',data.list.some(e=>e.history.some(h=>h.score===100))],['⚡','חמש תשובות בדקה',data.list.some(e=>e.best>=5)],['🏅','הגעה לרמה 2',Math.max(level(),previousLevel())>1]]}
+ function launchPractice(i,mode){
+  if(!data.list[i])return
+  data.index=i;exam=data.list[i];save()
+  if(mode==='daily')start()
+  else if(mode==='timed')start(true)
+  else if(mode==='sample')prepareSampleExam()
+  else if(mode==='translate')multiple(exam.words,false)
+  else if(mode==='reverse')multiple(exam.words,true)
+  else if(mode==='mixed')multiple(exam.words,'mixed')
+  else if(mode.startsWith('resume-'))resumeTest(mode.slice(7))
+ }
  function homeUpcoming(){
   const upcoming=data.list.map((e,i)=>({e,i})).filter(({e})=>days(e)>=0)
    .sort((a,b)=>a.e.date.localeCompare(b.e.date)||a.e.name.localeCompare(b.e.name,'he'))
   return `<section class="home-upcoming"><div class="row"><h2>המבחנים הקרובים</h2><button type="button" onclick="exams(false)">כל המבחנים ←</button></div>
    ${upcoming.length?upcoming.slice(0,5).map(({e,i})=>{
     const status=examStatus(e),label=examGroups.find(([key])=>key===status)[1]
-    return `<div class="home-exam-row group-${status}"><div><span class="home-exam-date"><span class="group-dot"></span>${label}</span>
-     <h3>${esc(e.name)}</h3><small>${dateText(e.date)} • ${e.words.length} מילים</small></div>
-     <button type="button" onclick="selectExam(${i})" aria-label="פתיחת ${esc(e.name)}">פתיחת המבחן</button></div>`
+   const modes=e.idioms?[['daily','מבחן אמריקאי בניבים'],['timed','אתגר 60 שניות']]:
+    e.dictation?[['daily','הכתבה'],['timed','הכתבה ב־60 שניות']]:
+    [['daily','תרגול יומי'],['translate','אמריקאי מאנגלית לעברית'],['reverse','אמריקאי מעברית לאנגלית'],
+     ['mixed','אמריקאי מעורב'],['timed','אתגר 60 שניות'],['sample','מבחן לדוגמה']]
+   const paused=Object.keys(e.pausedTests||{}).filter(key=>Object.hasOwn(savedTestLabels,key))
+   const action=(key,text)=>`<button type="button" onclick="launchPractice(${i},'${key}')">${text}</button>`
+   return `<details class="home-exam-row group-${status}"><summary><div>
+    <span class="home-exam-date"><span class="group-dot"></span>${label}</span>
+    <h3>${esc(e.name)}</h3><small>${dateText(e.date)} • ${e.words.length} מילים</small></div></summary>
+    <div class="home-practice"><b>בחירת סוג תרגול</b><div class="wrap">${modes.map(([key,text])=>action(key,text)).join('')}
+    ${paused.map(key=>action('resume-'+key,'המשך '+savedTestLabels[key])).join('')}</div></div></details>`
    }).join(''):'<p>אין מבחנים קרובים כרגע.</p>'}
    ${upcoming.length>5?`<small>ועוד ${upcoming.length-5} מבחנים ברשימה המלאה</small>`:''}</section>`
  }
@@ -1249,14 +1277,14 @@ function start(bonus=false){
    const meaning={x,prompt:x.w,answer:x.he,mode:'בחרו את פירוש הביטוי',options:choices(x.he,'he')}
    return completion?[meaning,{x,prompt:completion,answer:x.w,mode:'בחרו את הביטוי שמשלים את המשפט',options:choices(x.w,'w')}]:[meaning]
   })
-  session={key,multiple:true,idioms:true,questions:shuffle(questions),results:[]}
+  session={key,multiple:true,idioms:true,bonus, end:bonus?Date.now()+60000:undefined,questions:shuffle(questions),results:[]}
   ask()
   return
  }
  if(exam.dictation){
   const language=exam.dictation
   const questions=shuffle(exam.words).map(x=>({x,answer:x.w,mode:'הקשיבו וכתבו את המילה'}))
-  session={key,dictation:language,questions,results:[]}
+  session={key,dictation:language,bonus,end:bonus?Date.now()+60000:undefined,questions,results:[]}
   ask()
   return
  }
@@ -1310,7 +1338,8 @@ function ask(){
    grid.append(button)
   }
   form.prepend(grid)
- }else if(!s.dictation){timer=setInterval(tick,200);tick()}
+  }
+  if(s.bonus||(!s.multiple&&!s.dictation)){timer=setInterval(tick,200);tick()}
  if(!session)return
  if(!s.multiple){
   $('#answer').value=s.pendingAnswer||''
