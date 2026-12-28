@@ -1,0 +1,1403 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuizUp | קוויז אפ</title>
+<style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#102040,transparent 60%),#080f21;color:#f4f7ff;font:17px/1.5 Arial,sans-serif;min-height:100vh;--mint:#42f1d6;--sub:#a6b6d2;--edge:#263754}
+header{background:#0c152bed;border-bottom:1px solid var(--edge)}
+nav,main{width:min(1150px,93%);margin:auto}nav,.row,#tabs,.wrap{display:flex;align-items:center;gap:14px}nav{height:80px}strong{font:bold 29px Arial;letter-spacing:-1px;margin-left:5%}span,.active,.good{color:var(--mint)}i,.avatar,.symbol{display:inline-grid;place-items:center;width:41px;height:41px;border-radius:14px;background:var(--mint);color:#08253a;font:bold 30px Arial;vertical-align:middle}.avatar{border-radius:50%;background:#293957;color:#adf8ff;font-size:20px}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid #354866;border-radius:12px;padding:10px 17px;background:#172742;max-width:100%}button{cursor:pointer;font-weight:bold;transition:.18s}button:hover{filter:brightness(1.25);transform:translateY(-1px);border-color:var(--mint)}button:disabled{opacity:.5;cursor:default}nav button,.plain{background:none;color:var(--sub);border:none;padding:9px}#sound{margin-right:auto}#tabs button{border-radius:0;height:80px}#tabs .active{border-bottom:3px solid var(--mint);color:var(--mint)}
+main{padding:30px 0 60px}.row{justify-content:space-between;flex-wrap:wrap}.wrap{flex-wrap:wrap;gap:9px}h1,h2,h3,p{margin:0}h1{font-size:33px}h2{font-size:23px}p,small,label{color:var(--sub)}small{font-size:15px}section,dialog{padding:25px;border:1px solid var(--edge);border-radius:23px;background:#111d35;box-shadow:0 10px 28px #02081825;min-width:0}
+.grid{display:grid;grid-template-columns:1.95fr 1fr;gap:21px;margin-top:24px}.hero{background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNTAgMzMwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYm9keSI+PHN0b3Agc3RvcC1jb2xvcj0iIzgzOWVkZSIvPjxzdG9wIG9mZnNldD0iLjQ4IiBzdG9wLWNvbG9yPSIjZmZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOWRjNmY4Ii8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJmaW4iIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzczZmZmNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwOTViYiIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iZmlyZSIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZkZjdiIi8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2ZkOGE1MSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y4Njk5NyIgc3RvcC1vcGFjaXR5PSIwIi8+PC9saW5lYXJHcmFkaWVudD4KPHBhdHRlcm4gaWQ9InN0YXJzIiB3aWR0aD0iOTEiIGhlaWdodD0iODUiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxjaXJjbGUgY3g9IjExIiBjeT0iMTIiIHI9IjEuNCIgZmlsbD0iIzlmZWFmZiIvPjxjaXJjbGUgY3g9IjU0IiBjeT0iNTgiIHI9IjEiIGZpbGw9IndoaXRlIi8+PHBhdGggZD0iTTc1IDE4bDEgNSA1IDEtNSAxLTEgNS0xLTUtNS0xIDUtMXoiIGZpbGw9IiM3NWQ0ZmYiLz48L3BhdHRlcm4+PC9kZWZzPgo8cGF0aCBmaWxsPSJ1cmwoI3N0YXJzKSIgZD0iTTAgMGgzMjF2MzMwSDB6Ii8+CjxjaXJjbGUgY3g9IjE0NyIgY3k9IjE2MyIgcj0iMTI0IiBmaWxsPSIjMjA4YWMyIiBvcGFjaXR5PSIuMTQiLz48Y2lyY2xlIGN4PSIxNDciIGN5PSIxNjMiIHI9Ijk3IiBmaWxsPSIjMjNhOGJjIiBvcGFjaXR5PSIuMTMiLz4KPGVsbGlwc2UgY3g9IjE1MSIgY3k9IjE2NyIgcng9IjE2OCIgcnk9IjY4IiBmaWxsPSJub25lIiBzdHJva2U9IiM2YWRmZmYiIHN0cm9rZS1kYXNoYXJyYXk9IjUgNyIgb3BhY2l0eT0iLjUiIHRyYW5zZm9ybT0icm90YXRlKDMyIDE1MSAxNjcpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwIDY5KSByb3RhdGUoLTI1KSI+PGNpcmNsZSByPSIyMSIgZmlsbD0iIzk1OGFmZiIvPjxlbGxpcHNlIHJ4PSIzNSIgcnk9IjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M4YmNmZiIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHBhdGggZD0iTS0yMCAwYTIwIDIwIDAgMCAxIDQwIDAiIGZpbGw9IiM5NThhZmYiLz48L2c+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2MiAxNTApIHJvdGF0ZSgzNikiPgo8cGF0aCBmaWxsPSJ1cmwoI2ZpcmUpIiBkPSJNLTIyIDY4US0yNyA5OSAwIDE3OFEyOSA5OSAyMiA2OCIvPjxwYXRoIGZpbGw9IiNmZmZhYjUiIGQ9Ik0tMTIgNjlMMCAxMjIgMTIgNjkiLz4KPHBhdGggZmlsbD0idXJsKCNmaW4pIiBkPSJNLTMxIDJRLTc2IDM0LTYwIDg1TC0yOSA1NUgyOUw2MCA4NVE3NiAzNCAzMSAyIi8+CjxwYXRoIGZpbGw9IiM0NDYxOWMiIGQ9Ik0tMjggNTJoNTZsLTYgMjVoLTQ0eiIvPjxwYXRoIGZpbGw9InVybCgjYm9keSkiIGQ9Ik0wLTExNFEtNjEtNTQtMzEgNTZRMCA2NCAzMSA1NlE2MS01NCAwLTExNCIvPgo8cGF0aCBmaWxsPSJ1cmwoI2ZpbikiIGQ9Ik0wLTExNFEtMjAtOTUtMzAtNjVRMC01NSAzMC02NVEyMC05NSAwLTExNCIvPgo8Y2lyY2xlIGN5PSItMTciIHI9IjI2IiBmaWxsPSIjNzg5Y2QwIi8+PGNpcmNsZSBjeT0iLTE3IiByPSIyMiIgZmlsbD0iIzExMmE1OCIgc3Ryb2tlPSIjNjlmZmVmIiBzdHJva2Utd2lkdGg9IjQiLz48cGF0aCBkPSJNLTE0LTE3cTEtMTIgMTMtMTMiIHN0cm9rZT0iIzkxZWVmZiIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZmlsbD0idXJsKCNmaW4pIiBkPSJNMCAyMVEtMTcgNTEgMCA4OVExNyA1MSAwIDIxIi8+PC9nPgo8Y2lyY2xlIGN4PSIyNjEiIGN5PSIyNTYiIHI9IjEzIiBmaWxsPSJ1cmwoI2ZpbikiLz48L3N2Zz4K) left center/auto 100% no-repeat,linear-gradient(115deg,#153568,#103044 85%);border-color:#236076;padding:30px}.hero h2{font-size:32px;margin:12px 0 5px}.hero p{color:#cfdfef}.hero .progress{width:54%;margin:23px 0}.primary{background:var(--mint);color:#052639;border:none;box-shadow:0 4px 21px #25efd426;padding:12px 24px}.primary:hover{filter:brightness(1.08)}.tag,.chip{display:inline-block;padding:5px 12px;border-radius:20px;color:var(--mint);background:#164951;font-weight:bold;font-size:15px}.chip{color:#d7eaff;background:#233755;font-size:17px}.bar{background:#273958;height:9px;border-radius:10px;margin:11px 0;overflow:hidden}.bar div{background:linear-gradient(90deg,#19bbcc,var(--mint));height:100%;border-radius:inherit}.level{display:grid;align-content:space-between;gap:18px}.symbol{width:47px;height:47px;background:#293456;font-size:24px}.big{font-size:31px}.medals{display:flex;gap:12px;border-top:1px solid var(--edge);padding-top:16px;align-items:center}.locked{filter:grayscale(1);opacity:.38}.bonus{background:radial-gradient(circle at 10% 0,#473882,transparent 55%),#211d46;border-color:#4c427f;display:grid;gap:12px;align-content:space-between}.bonus button{background:#423479;border-color:#8068d0}.bonus span{color:#c1afff}.chart{display:block;width:100%;height:145px;margin:10px auto}.stack{display:grid;gap:18px;margin-top:20px}.box{max-width:850px;margin:25px auto}.box input:not([type=checkbox]),textarea{width:100%;background:#0c172c;margin-top:5px}input[type=checkbox]{accent-color:var(--mint);width:18px;height:18px}textarea{resize:vertical}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.question{text-align:center;padding:26px 0;font-size:29px}.bad{color:#ff99a8}dialog{color:white;width:min(480px,90%);text-align:center}dialog::backdrop{background:#020917bc}.spin{font-size:75px;animation:turn 1s ease-out}@keyframes turn{from{transform:rotateY(360deg);text-shadow:0 0 50px cyan}}.item{padding:14px 0;border-bottom:1px solid var(--edge)}bdo,bdi,h2{overflow-wrap:anywhere}summary{cursor:pointer;color:var(--mint)}.center{text-align:center}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.hero{background-size:auto 85%,cover}nav{height:auto;flex-wrap:wrap;padding:10px 0}#tabs{order:4;width:100%;gap:5px}#tabs button{height:auto;font-size:15px}h1{font-size:26px}}
+@media(max-width:610px){.hero{background-size:37% auto,cover;background-position:left top,center;padding:18px}.hero h2{font-size:23px;max-width:65%}.hero .progress{width:100%}.fields{grid-template-columns:1fr}section{padding:16px}.question{font-size:23px}}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;min-width:710px}
+.cell{border:1px solid var(--edge);background:#0b162d;border-radius:12px;padding:5px;min-height:97px;cursor:pointer}
+.cell:hover,.today{border-color:var(--mint)}.today{background:#164951}.cell button{padding:4px;border:0;background:none}
+.cell .day{width:100%;text-align:right;color:var(--sub);font-size:15px}
+.eventRow{display:flex;background:#244065;border-radius:8px;margin:3px 0;font-size:14px}
+.eventRow .event{overflow-wrap:anywhere;color:var(--mint);flex:1;text-align:right}
+#review fieldset{border:1px solid var(--edge);border-radius:14px;margin:12px 0;min-width:0}
+#review progress{accent-color:var(--mint);width:100%}
+#review input:placeholder-shown{border-color:#bca474}
+.choices button{min-height:74px;font-size:21px;overflow-wrap:anywhere}
+.choices .right,.choices .incorrect{opacity:1;color:var(--mint);border-color:currentColor}
+.choices .incorrect{color:#ff99a8}
+.choices .right{background:#164951}
+.choices .incorrect{background:#43223a}
+.pronounce{padding:5px 10px}
+.pronunciation{display:inline-flex;align-items:center;gap:6px;color:inherit}
+.speech-status{color:var(--sub)}
+.avatar[data-skin]{flex:none;width:44px;height:44px;background:#20334e}
+.skin-list [aria-pressed="true"]{border-color:var(--mint);background:#164951}
+.skin-list button{display:inline-flex;align-items:center;gap:8px}
+.skin-actions{justify-content:center;flex-wrap:wrap}
+.mascot{--shell:hsl(var(--skin-hue) 79% 65%);--shade:hsl(var(--skin-hue) 60% 39%);position:relative;display:inline-block;direction:ltr;width:1em;height:1em;color:#b5fff3;font-size:44px;vertical-align:middle;flex:none}
+.mascot span{position:absolute;display:block}
+.mascot-head{z-index:2;top:16%;left:13%;width:74%;height:60%;border:.038em solid #0c1b32;border-radius:26%;background:linear-gradient(145deg,var(--shell) 54%,var(--shade) 55%);box-shadow:inset 0 .04em #ffffff55}
+.mascot-face{inset:19% 11% 22%;border-radius:26%;background:#152746}
+.mascot-eyes{top:30%;left:22%;width:16%;height:27%;border-radius:50%;background:currentColor;box-shadow:.23em 0 0 currentColor}
+.mascot-mouth{bottom:16%;left:38%;width:24%;height:18%;border-bottom:.028em solid currentColor;border-radius:50%}
+.mascot-body{left:28%;bottom:7%;width:44%;height:26%;border:.035em solid #0c1b32;border-radius:30%;background:var(--shade)}
+.mascot-arm{right:9%;bottom:15%;width:17%;height:23%;border:.035em solid #0c1b32;border-radius:45%;background:var(--shell);transform-origin:25% 80%}
+.mascot-robot .mascot-head::before{content:'';position:absolute;width:.08em;height:.14em;top:-.13em;left:45%;background:var(--shade);border-top:.05em solid #edfcff;border-radius:50% 50% 0 0}
+.mascot-cat .mascot-head{border-radius:38% 38% 44% 44%;background:var(--shell)}
+.mascot-cat .mascot-head::before,.mascot-cat .mascot-head::after{content:'';position:absolute;top:-24%;width:32%;height:47%;background:var(--shell);clip-path:polygon(0 0,100% 26%,40% 100%);left:4%}
+.mascot-cat .mascot-head::after{left:auto;right:4%;transform:scaleX(-1)}
+.mascot-cat .mascot-face{background:#ffe8da;color:#302449;border-radius:45%;inset:26% 8% 14%}
+.mascot-cat .mascot-mouth{border-bottom:0;background:#c9567b;width:18%;left:41%;bottom:16%;height:13%;clip-path:polygon(0 0,100% 0,50% 100%)}
+.mascot-astronaut .mascot-head{border-radius:50%;background:#f3f7ff;border-color:var(--shade)}
+.mascot-astronaut .mascot-face{inset:15% 10% 17%;border-radius:50%;background:linear-gradient(135deg,#415e91,#0b1632 68%)}
+.mascot-astronaut .mascot-face::after{content:'';position:absolute;top:8%;left:20%;height:12%;width:28%;border-radius:50%;background:#ffffffaa;transform:rotate(-25deg)}
+.mascot-alien .mascot-head{border-radius:52% 52% 68% 68%;background:var(--shell)}
+.mascot-alien .mascot-face{background:none;color:#172142;inset:18% 7% 20%}
+.mascot-alien .mascot-eyes{width:24%;height:39%;left:17%;transform:rotate(-16deg)}
+.mascot-alien .mascot-head::before{content:'';position:absolute;top:-.1em;left:45%;width:.1em;height:.1em;border-radius:50%;background:#fff5b3;box-shadow:0 0 .1em #fff5b3}
+#celebration{position:fixed;left:max(12px,calc((100vw - 1470px)/2));bottom:clamp(12px,10vh,100px);z-index:5;pointer-events:none}
+.mascot-reaction{position:relative;animation:mascot-appear 1.2s both}
+.mascot-reaction .mascot{font-size:clamp(54px,12vw,140px);filter:drop-shadow(0 8px 10px #020a1bb0)}
+.mascot-celebration .mascot{animation:mascot-bounce .8s both}
+.mascot-mistake .mascot{animation:mascot-sway .9s ease-in-out both}
+.mascot-mistake .mascot-mouth{border-bottom:0;border-top:.028em solid currentColor}
+.mascot-question{position:absolute;z-index:3;right:0;top:0;color:#ffc883;font-weight:bold;font-size:clamp(18px,4vw,38px);text-shadow:0 2px 8px #0c172c;animation:mascot-spark .95s both}
+.mascot-celebration .mascot-robot .mascot-arm{animation:mascot-wave .28s 3 alternate}
+.mascot-celebration .mascot-cat{animation:mascot-hop .82s both}
+.mascot-celebration .mascot-astronaut{animation:mascot-float .95s ease-out both}
+.mascot-celebration .mascot-alien{animation:mascot-wiggle .76s ease-in-out both}
+.mascot-spark{position:absolute;z-index:3;top:18%;left:5%;color:#ffed96;text-shadow:0 0 12px #ffdc60;font-size:clamp(14px,3vw,32px);animation:mascot-spark .9s both}
+.mascot-spark:last-child{left:auto;right:0;top:5%;animation-delay:.1s}
+@keyframes mascot-appear{0%,100%{opacity:0}12%,75%{opacity:1}}
+@keyframes mascot-bounce{0%,100%{transform:translateY(0)}38%{transform:translateY(-20%) rotate(-8deg)}}
+@keyframes mascot-wave{to{transform:rotate(-85deg)}}
+@keyframes mascot-hop{0%,55%,100%{transform:translateY(0)}30%,72%{transform:translateY(-22%) rotate(10deg)}}
+@keyframes mascot-float{0%{transform:translateY(8%) rotate(-18deg)}65%{transform:translateY(-22%) rotate(15deg)}100%{transform:translateY(-15%) rotate(3deg)}}
+@keyframes mascot-wiggle{0%,100%{transform:rotate(0)}25%,75%{transform:rotate(14deg) translateY(-8%)}50%{transform:rotate(-15deg) translateY(-12%)}}
+@keyframes mascot-sway{0%,100%{transform:rotate(0)}20%,65%{transform:translateX(-12%) rotate(-12deg)}43%{transform:translateX(10%) rotate(10deg)}85%{transform:rotate(-5deg)}}
+@keyframes mascot-spark{0%{transform:scale(.4);opacity:0}40%{transform:scale(1);opacity:1}100%{transform:translateY(-80%);opacity:0}}
+@media(prefers-reduced-motion:reduce){.mascot-reaction{animation:mascot-appear .8s both}.mascot-reaction *{animation:none!important}}
+.quiz-directions{margin-top:14px;display:grid;gap:6px}
+.quiz-directions button{padding:9px 12px;font-size:16px}
+@media(min-width:961px){.hero:has(.quiz-directions){background-size:44% auto,cover}.quiz-directions{max-width:56%}}
+.paper-question{margin:0;min-width:0;padding:16px 18px;border:1px solid var(--edge);border-radius:14px}
+.paper-question legend{padding-inline:8px;font-weight:700;color:var(--mint)}
+.paper-prompt{display:block;margin:8px 0 14px;font-size:1.25rem;font-weight:700}
+.paper-options label{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--edge);border-radius:10px;cursor:pointer}
+.paper-options label:has(input:checked){background:#164951;border-color:var(--mint)}
+#sample-paper input[type=radio]{flex:none;width:1em;height:1em;margin:0;accent-color:var(--mint)}
+@media(max-width:520px){.paper-options{grid-template-columns:1fr}}
+.paper-identification,.paper-blank,.paper-circle{display:none}
+#vocabulary-fields:not([hidden]){display:grid;gap:18px}
+.paper-section{margin:0;padding:16px 18px}
+.paper-section-heading p{margin:7px 0}
+.paper-bank{padding:8px 12px;border:1px solid var(--edge);border-radius:8px;text-align:left}
+.paper-lines{margin:12px 0 0;padding-inline-start:24px}
+.paper-lines li{padding:5px 0}
+.paper-sentence{display:inline-block;max-width:100%;unicode-bidi:isolate}
+#sample-paper .paper-entry{width:min(11rem,42vw);margin:0 3px;padding:4px 7px}
+#sample-paper .paper-entry[inputmode=numeric]{width:3.5rem}
+@media print{
+ @page{size:A4;margin:14mm}
+ body:has(.sample-sheet){background:#fff;color:#111}
+ body:has(.sample-sheet) header,body:has(.sample-sheet) #celebration,
+ .sample-sheet .paper-controls,.sample-sheet input{display:none!important}
+ body:has(.sample-sheet) main{width:auto;margin:0}
+ .sample-sheet.box{max-width:none;margin:0;padding:0;background:none;border:0;box-shadow:none;color:#111;font:11pt/1.35 Arial,sans-serif}
+ .sample-sheet *{color:#111!important;background:transparent!important;box-shadow:none!important}
+ .sample-sheet h1{margin:0;font-size:20pt}
+ .sample-sheet h2{margin:0;font-size:14pt}
+ .sample-sheet .stack{display:block;margin:0}
+ .paper-identification{display:block;margin:3mm 0}
+ .paper-section{padding:0;margin:5mm 0;border:0;break-inside:auto}
+ .paper-section-heading{break-inside:avoid;break-after:avoid}
+ .paper-lines{margin-top:2mm}
+ .paper-lines li,.paper-question{break-inside:avoid}
+ .paper-blank{display:inline-block;width:32mm;height:1em;margin:0 1mm;border-bottom:1px solid;vertical-align:baseline}
+ .paper-entry[inputmode=numeric]+.paper-blank{width:11mm}
+ .paper-circle{display:inline-block;width:3mm;height:3mm;border:1px solid;border-radius:50%;flex:none}
+ .paper-options{grid-template-columns:1fr 1fr;gap:2mm}
+ .paper-question{margin:0 0 3mm;padding:2mm 3mm;border:1px solid #777}
+ .paper-options label{padding:1mm;border:0}
+}
+
+.exam-group{display:grid;gap:12px}
+.exam-group>h2{margin:10px 0 0;padding:8px 0;border-bottom:2px solid var(--mint)}
+.exam-group>h2 small{font-size:15px}
+.exam-card h3{font-size:21px;margin:0}
+.past-group{margin-top:18px}
+.past-group>h2{border-color:#657080;color:#a7afbc}
+.exam-past{background:#202938;border-color:#46505f;color:#b1b9c5}
+.exam-past p{color:#a0a9b7}
+.exam-past .primary{background:#657080;color:#fff;box-shadow:none}
+
+.group-today{--group-color:#fb7185;--group-tint:#392439}
+.group-tomorrow{--group-color:#fbbf24;--group-tint:#382f22}
+.group-soon{--group-color:#38bdf8;--group-tint:#193349}
+.group-later{--group-color:#34d399;--group-tint:#17372f}
+.group-past{--group-color:#a0a8b5;--group-tint:#202938}
+.exam-group>h2{color:var(--group-color);border-color:var(--group-color);display:flex;align-items:center;gap:9px}
+.group-dot{width:14px;height:14px;border-radius:50%;background:var(--group-color);flex:none}
+.exam-group .exam-card{background:var(--group-tint);border-inline-start:5px solid var(--group-color)}
+.exam-group .exam-card h3{color:var(--group-color)}
+
+.editor-actions{padding:0 0 14px;border-bottom:1px solid var(--edge)}
+
+.home-upcoming{margin-top:20px;display:grid;gap:10px}
+.home-upcoming h2,.home-exam-row h3{margin:0}
+.home-exam-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border-radius:12px;background:var(--group-tint);border-inline-start:5px solid var(--group-color)}
+.home-exam-date{display:flex;align-items:center;gap:7px;color:var(--group-color);font-size:14px;font-weight:bold}
+.home-exam-row h3{font-size:19px}
+
+#profile-button{border:1px solid var(--edge);border-radius:12px;color:#d7eaff;padding:8px 12px;font-size:15px}
+.profile-dialog{text-align:right}
+.profile-dialog[open]{display:grid;gap:14px}
+.profile-dialog form,.profile-list{display:grid;gap:10px}
+.profile-dialog input{display:block;width:100%;margin-top:5px}
+.profile-entry{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#172742;padding:10px;border-radius:12px}
+</style>
+<header><nav><strong dir="ltr"><i>Q</i> Quiz<span>Up</span></strong><div id="tabs"></div><button id="sound" aria-label="הפעלה וכיבוי של צלילים"></button><button type="button" id="profile-button" aria-label="ניהול פרופיל"></button><span class="avatar"></span></nav></header>
+<main></main><dialog></dialog><div id="celebration" aria-hidden="true"></div>
+<script>// Base, Hebrew alternatives, past, third person, progressive, context, hint
+const lex = {}
+for(const line of `improve|לשפר/להשתפר|improved|improves|improving|my English by reading books|Practice helps me improve my skills.
+play|לשחק/לנגן|played|plays|playing|football with friends|We play chess together.
+write|לכתוב|wrote|writes|writing|a letter to my cousin|I write in my diary.
+choose|לבחור|chose|chooses|choosing|a book from the shelf|Choose your favorite color.
+buy|לקנות|bought|buys|buying|bread at the bakery|I buy apples at the market.
+visit|לבקר|visited|visits|visiting|my grandparents|We visit the museum in May.
+learn|ללמוד|learned|learns|learning|new words in English|I want to learn French.
+run|לרוץ|ran|runs|running|around the park|They run very fast.
+eat|לאכול|ate|eats|eating|a sandwich for lunch|I eat fresh fruit.
+help|לעזור/לסייע|helped|helps|helping|my brother with his homework|Can you help me?
+build|לבנות|built|builds|building|a model airplane|We build houses.
+read|לקרוא|read|reads|reading|a story about space|I read the news.
+go|ללכת/לנסוע|went|goes|going|to the library|We go home together.
+take|לקחת|took|takes|taking|a photo of the sunset|Take your bag with you.
+make|להכין/לעשות|made|makes|making|a cake for my family|We make our own pizza.
+see|לראות|saw|sees|seeing|a doctor about my knee|I see a bird.
+study|ללמוד|studied|studies|studying|for a math test|We study history.
+watch|לצפות/לראות|watched|watches|watching|a movie with friends|I watch TV.
+drink|לשתות|drank|drinks|drinking|a glass of water|I drink tea.
+swim|לשחות|swam|swims|swimming|in the pool|Fish swim in the sea.
+speak|לדבר|spoke|speaks|speaking|English with a friend|They speak Spanish.
+give|לתת|gave|gives|giving|food to the dog|Give me a minute.
+find|למצוא|found|finds|finding|new ways to save water|I need to find my keys.
+travel|לטייל/לנסוע|traveled|travels|traveling|by train|They travel together.
+do|לעשות|did|does|doing|my homework|I do my best.
+meet|לפגוש/להיפגש|met|meets|meeting|friends at the mall|Let's meet at noon.
+listen|להקשיב/להאזין|listened|listens|listening|to music|Listen to the teacher.
+walk|ללכת/לצעוד|walked|walks|walking|to school|We walk slowly.
+work|לעבוד|worked|works|working|on a science project|They work together.
+practice|לתרגל/להתאמן|practiced|practices|practicing|the guitar|We practice every day.
+book|ספר||||I borrowed a ___ from the library.|This book is long.
+friend|חבר/חברה||||My best ___ knows all my secrets.|Dan is my friend.
+school|בית ספר/בית הספר||||We have six lessons at ___ today.|Our school is big.
+important|חשוב/חשובה||||It is ___ to drink enough water.|This meeting is important.
+beautiful|יפה||||What a ___ rainbow!|The flowers are beautiful.
+success|הצלחה||||Hard work is the key to ___.|The show was a success.
+challenge|אתגר||||Solving this puzzle is a real ___.|I like a challenge.
+different|שונה/שונים||||These two colors are very ___.|We have different ideas.
+answer|תשובה||||I know the ___ to this question.|Your answer is correct.
+question|שאלה||||Can I ask a ___ about the test?|That is a good question.`.split('\n')){
+ const [w,he,past,s,ing,context,hint]=line.split('|')
+ lex[w]={w,he,past,s,ing,context,hint}
+}
+</script><script>// Example sentences for vocabulary from pages 32 and 56.
+const vocabularyExamples = new Map(`activity|Swimming is my favorite activity.
+band|Our band played at the school concert.
+bowl|She ate a bowl of soup.
+bridge|We walked across the bridge.
+choice|You have a choice between tea and coffee.
+club|I joined the school chess club.
+danger|The sign warns us of danger.
+english|We speak English in class.
+form|Please write your name on the form.
+geography|We study rivers in geography class.
+guide|Our guide showed us the old castle.
+history|We learned about ancient Egypt in history class.
+job|She has a job at the library.
+journey|Our journey took three hours.
+lemon|I squeezed a lemon into the water.
+list|I made a list of things to buy.
+math|We had a math test on Monday.
+meal|We shared a meal after the game.
+mountain|They climbed a mountain on Saturday.
+nation|Each nation sent a team to the games.
+office|My aunt works in an office.
+oil|Heat some oil in the pan.
+pepper|Add a little pepper to the soup.
+physics|In physics class, we learned why things fall.
+river|A river flows through the town.
+salt|This soup needs a little salt.
+science|We did an experiment in science class.
+team|Our team won the match.
+theater|We saw a play at the theater.
+variety|The shop sells a variety of books.
+village|My grandparents live in a small village.
+world|People around the world play soccer.
+writing|Her writing is clear and easy to read.
+brush|Remember to brush your teeth.
+color|Use a pencil to color the picture.
+comb|I use a comb to fix my hair.
+drive|Can you drive me to school?
+help|Can you help me with this exercise?
+love|I love spending time with my friends.
+pay|Can I pay by card?
+point|Please point to the correct answer.
+sleep|I usually sleep for eight hours.
+travel|We travel by train in the summer.
+work|I work at a bakery on Fridays.
+amaze|These magic tricks will amaze you.
+continue|Please continue reading to the end of the page.
+depend on|Plants depend on sunlight to grow.
+fall in love|The two main characters fall in love.
+fell in love|They fell in love while traveling.
+feed|Please feed the cat before you leave.
+fill in|Please fill in your name and address.
+fix|My dad can fix the broken chair.
+follow|Follow me to the classroom.
+imagine|Can you imagine living on the moon?
+join|Would you like to join our team?
+open|Please open the window.
+prefer|I prefer apples to oranges.
+realize|Did you realize the door was open?
+receive|You will receive a message tomorrow.
+serve|They serve lunch at noon.
+shake hands|The players shake hands after the match.
+welcome|We welcome new students every year.
+amazing|We had an amazing day at the beach.
+careful|Be careful when you cross the street.
+certain|I am certain I left my bag here.
+dangerous|It is dangerous to swim here.
+foreign|She wants to learn a foreign language.
+interested in|I am interested in music.
+lovely|We had a lovely time at the park.
+main|Meet me at the main entrance.
+possible|Is it possible to finish today?
+typical|On a typical day, I walk to school.
+unusual|We heard an unusual sound outside.
+usual|I sat in my usual seat.
+warm|The water feels warm today.
+wide|We walked along a wide street.
+according to|According to the map, the park is near here.
+across|We walked across the street.
+any|Do you have any questions?
+anybody|Does anybody know the answer?
+around here|Is there a library around here?
+directly|We went directly home after school.
+i'd love to|I'd love to come to your birthday party.
+next to|The library is next to the school.
+nice to meet you|Hi, I'm Emma. Nice to meet you!
+what about|What about going to the park?
+would you like|Would you like some water?
+ability|She has the ability to learn quickly.
+adult|Ask an adult to help you.
+athlete|The athlete trains every morning.
+audience|The audience clapped after the show.
+cash|I paid for my lunch in cash.
+champion|She is the school chess champion.
+chance|Give me a chance to explain.
+competition|I entered the school art competition.
+distance|What is the distance from here to school?
+effort|He made an effort to arrive on time.
+event|The school event starts at six.
+exercise|This exercise has ten questions.
+goal|My goal is to read one book a week.
+heart|Her heart beat fast before the race.
+instruction|The first instruction says to write your name.
+judge|The judge chose the best performance.
+key|I need a key to open the door.
+life|Water is essential for life.
+opportunity|This is an opportunity to learn something new.
+past|In the past, people often traveled by horse.
+player|Our best player scored twice.
+project|Our science project is about plants.
+puzzle|We finished the puzzle together.
+quiz|We have a vocabulary quiz tomorrow.
+race|She came first in the race.
+role|He has an important role in the play.
+stage|The band walked onto the stage.
+success|The school concert was a great success.
+surprise|The party was a surprise for Maya.
+topic|The topic of today's lesson is music.
+training|Our team has training every Tuesday.
+voice|I recognized her voice on the phone.
+appear|Stars begin to appear after sunset.
+become|He wants to become a teacher.
+collect|I collect stamps from different countries.
+compete|Ten teams will compete for the prize.
+discover|We hope to discover something new.
+dream|I often dream about flying.
+entertain|The band will entertain the guests.
+expect|We expect the bus to arrive soon.
+lose|Be careful not to lose your keys.
+perform|The students will perform a play on Friday.
+practice|I practice the piano every day.
+prove|Can you prove that your answer is correct?
+reach|We should reach the hotel before dark.
+take part in|I want to take part in the race.
+try out|She wants to try out for the school team.
+win|I hope we win the game.
+won|Our team won the final match.
+wish|I wish you good luck.
+at least|Bring at least two pencils to class.
+badly|I played badly in the first game.
+i don't mind|I don't mind waiting here.
+in that case|The bus is late. In that case, let's walk.
+it doesn't matter|It doesn't matter if we arrive a little early.
+just a minute|Just a minute, I'm looking for my keys.
+like|She runs like the wind.
+more or less|The trip takes an hour, more or less.
+of course|Of course you can join us.
+of course not|Of course not! I would never do that.
+onto|The cat jumped onto the table.
+role model|My older sister is my role model.
+that's all right|That's all right, we can try again tomorrow.
+the same|We bought the same book.
+your own|Please bring your own lunch.
+yours|Is this backpack yours?
+angry|He was angry when he lost his phone.
+double|We asked for a double room.
+final|The final match is on Sunday.
+free|The concert is free for children.
+great|We had a great time at the party.
+healthy|Fruit is a healthy snack.
+heavy|This bag is too heavy to carry.
+huge|A huge tree grew beside the house.
+musical|She comes from a musical family.
+necessary|A password is necessary to open the file.
+perfect|This is the perfect place for a picnic.
+personal|Please keep your personal information private.
+popular|Soccer is a popular sport.
+prepared|We were prepared for the test.
+professional|She is a professional tennis player.
+public|The town has a public library.
+serious|It was a serious problem.
+similar|The two bags look similar.
+successful|The school show was very successful.
+total|The total cost was twenty dollars.
+valuable|The museum keeps valuable paintings in this room.
+well-known|She is a well-known artist.`.split('\n').map(line => line.split('|')))
+</script><script>const presentSimpleQuestions = [
+ ['Maya ___ (try) a new recipe every Friday.', 'tries'],
+ ['Our coach ___ (watch) each game from the side of the field.', 'watches'],
+ ['My cousin ___ (work) at the library on Sundays.', 'works'],
+ ['The pilot ___ (fly) to Rome twice a week.', 'flies'],
+ ['A mechanic ___ (fix) the school bus every summer.', 'fixes'],
+ ['She ___ (study) science after lunch.', 'studies'],
+ ['The baby ___ (cry) when the room gets too cold.', 'cries'],
+ ['Ben ___ (go) to the pool every Thursday.', 'goes'],
+ ['He ___ (carry) the team flag at every match.', 'carries'],
+ ['The cook ___ (mix) the ingredients with a wooden spoon.', 'mixes'],
+ ['Nora ___ (finish) her homework before dinner.', 'finishes'],
+ ['He ___ (collect) stamps from different countries.', 'collects'],
+ ['She ___ (practice) the piano every afternoon.', 'practices'],
+ ['Dana ___ (teach) English at a small school.', 'teaches']
+]
+
+const partsOfSpeechQuestions = [
+ ['פועל', 'The champion smiled proudly.', 'smiled'],
+ ['שם עצם', 'The audience waited patiently.', 'audience'],
+ ['תואר הפועל', 'Mia answered politely.', 'politely'],
+ ['פועל', 'The athletes train outdoors.', 'train'],
+ ['שם עצם', 'The storm ended suddenly.', 'storm'],
+ ['תואר הפועל', 'The team played well.', 'well'],
+ ['פועל', 'The bell rang loudly.', 'rang'],
+ ['שם עצם', 'The village looks peaceful.', 'village'],
+ ['תואר הפועל', 'They walked slowly.', 'slowly'],
+ ['פועל', 'The river flows quietly.', 'flows'],
+ ['שם עצם', 'The train arrived early.', 'train'],
+ ['תואר הפועל', 'Noa spoke clearly.', 'clearly']
+]
+</script><script>const idiomExamples=new Map(`אוזן קשבת|כשחזרתי עצוב מבית הספר, אחותי הייתה לי ___.
+לב זהב|הוא מתנדב בכל שבוע ועוזר לכל מי שצריך. יש לו ___.
+על קצה הלשון|אני כמעט זוכר איך קוראים לשחקן. השם שלו ___.
+כהרף עין|רגע אחד הארנב עמד ליד השיח, ו___ הוא נעלם.
+עשה מזבוב פיל|נשברה רק כוס אחת, אבל דני התנהג כאילו המטבח כולו נהרס. הוא ___.
+ישב בחיבוק ידיים|כולם עזרו לפנות את הכיתה המוצפת, ורק אורי ___.
+פנים מאירות|המדריכה קיבלה את הילדים החדשים ב___, וחיוכה עזר להם להרגיש בבית.
+טיפה בים|אספנו עשרה שקלים, אבל אנחנו צריכים אלף. הסכום הזה הוא ___.
+מילא פיו מים|כששאלו את נועם מי שבר את החלון, הוא ___ ולא מסר אפילו רמז.
+נפל לו האסימון|אחרי שהמורה ציירה את התרגיל, פתאום ___ והוא הבין את השיטה.
+אור בקצה המנהרה|אחרי שבועות של שיקום הרופא אמר שנוכל לחזור להתאמן. סוף סוף ראינו ___.
+בשבע עיניים|האוצר שמר על כתב היד העתיק ___ ובדק שאיש לא נוגע בו.
+יד על הדופק|במהלך הסערה המנהל שמר ___ וקרא כל עדכון של העירייה.
+ירד לסוף דעתו|אחרי שהתלמיד הסביר למה התנגד להצעה, המורה ___ והבין את חששותיו.
+קפץ על המציאה|כשנשאר כרטיס אחד במחיר מוזל להופעה, רועי ___ וקנה אותו מיד.
+שינס מותניים|לקראת יום הניקיון יואב ___, אסף כלים והכין תוכנית עבודה.
+הקדים תרופה למכה|לפני העונה הגשומה אבא תיקן את הגג, וכך ___.
+פתח דף חדש|אחרי הריב וההתנצלות, עידו ___ והתחיל לבנות מחדש את הקשר עם חברו.
+יצא מגדרו|המדריך ___ כדי למצוא לכל ילד ציוד מתאים, אפילו אחרי שהמחסן נסגר.
+החזיק אצבעות|איתי ___ לאחותו בזמן שהיא חיכתה לתוצאות התחרות.
+ישב על הגדר|חברי הוועדה התווכחו בין שתי הצעות, אבל נועם ___ ולא תמך באף צד.
+קנה חתול בשק|הוא הזמין אופניים משומשים בלי לבדוק אותם, ורק אחר כך גילה שהבלמים שבורים. הוא ___.
+העלה חרס בידו|החוקר בדק את כל המסמכים בחיפוש אחר ראיה, אבל ___.
+קצר את פירות עמלו|אחרי חודשים של אימונים, השחיין ___ כשזכה במדליה.
+נתן אור ירוק|אחרי שבדק שכל התנאים מתקיימים, המנהל ___ להתחלת הפרויקט.
+על רגל אחת|אין לנו הרבה זמן, אז תסביר לי ___ מה קרה.
+אין הנחתום מעיד על עיסתו|אל תכריז בעצמך שהעבודה שלך מצטיינת. כמו שאומרים, ___.
+סוף מעשה במחשבה תחילה|לפני שבונים גשר בודקים את הקרקע ומכינים תוכנית. הרי ___.
+הרים ידיים|אחרי עשרה ניסיונות לתקן את השעון, הוא ___ והפסיק לנסות.
+חיפש בנרות|יונתן ___ את המפתח ואפילו בדק מתחת לכל הרהיטים.
+עשה חיל|עומר ___ בתחרות המדע וזכה במקום הראשון.
+הגיע לעמק השווה|אחרי ויכוח על חלוקת התפקידים, אורי ___ עם חברו והם קבעו תוכנית מוסכמת.
+בפה אחד|כל חברי המועצה תמכו בהצעה, והיא התקבלה ___.
+שבע נחת|סבא ___ כששמע את נכדיו מנגנים יחד והתגאה בהם.
+עלה על שרטון|פרויקט השיפוץ ___ כשהתקציב אזל והעבודה נעצרה.`.split('\n').map(line=>line.split('|')))
+</script><script>const found=new Map()
+function idiomFileText(text){
+ const cell='(?:"((?:[^"]|"")*)"|([^",;\\t]+))'
+ const row=new RegExp('^'+cell+'[,;\\t]'+cell+'$')
+ const lines=text.split(/\r?\n/).map(line=>line.trim()).filter(Boolean)
+ const pairs=lines.map(line=>{
+  if(line.includes('|')&&!line.startsWith('"'))return line
+  const match=line.match(row)
+  if(!match)return ''
+  const phrase=(match[1]??match[2]).replaceAll('""','"').trim()
+  const meaning=(match[3]??match[4]).replaceAll('""','"').trim()
+  return phrase+' | '+meaning
+ })
+ if(pairs.some(pair=>!pair))return ''
+ if(/^(ניב|ביטוי)\s*\|\s*(פירוש|משמעות)$/u.test(pairs[0]||''))pairs.shift()
+ return pairs.join('\n')
+}
+function dictationFileText(raw,language){
+ const lines=raw.split(/\r?\n/).map(line=>line.trim()).filter(Boolean)
+ const columns=line=>(line.match(/"(?:[^"]|"")*"|[^,;\t]+/g)||[])
+  .map(cell=>cell.trim().replace(/^"|"$/g,'').replaceAll('""','"'))
+ const headers=columns(lines[0]||'').map(norm)
+ if(headers.length===2&&headers.includes('english')&&headers.includes('hebrew')){
+  const column=headers.indexOf(language==='he'?'hebrew':'english')
+  const entries=lines.slice(1).map(columns)
+  return entries.every(row=>row.length===2&&row[column])?entries.map(row=>row[column]).join('\n'):''
+ }
+ return raw.replace(/^"([^"\r\n]*)"(?=\r?$)/gm,'$1')
+}
+function setupWordListFile(input,textarea,type){
+ let version=0
+ const status=$('#message')
+ input.onchange=async()=>{
+  const file=input.files[0]
+  if(!file)return
+  const run=++version,mode=type.value
+  input.value=''
+  const idioms=mode==='idioms'
+  const parse=raw=>idioms?parseIdioms(raw):parseDictationWords(raw,mode)
+  const key=idioms?norm:dictationKey
+  const serialize=word=>idioms?word.w+' | '+word.he:word.w
+  const isCurrent=()=>textarea.isConnected&&type.value===mode&&run===version
+  try{
+   if(!/\.(txt|csv)$/i.test(file.name))throw Error()
+   const raw=(await file.text()).replace(/^\uFEFF/,'')
+   if(!isCurrent())return
+   const fileText=idioms?idiomFileText(raw):/\.csv$/i.test(file.name)?dictationFileText(raw,mode):raw
+   const incoming=parse(fileText)
+   const existing=textarea.value.trim()?parse(textarea.value):[]
+   if(!incoming||!existing)throw Error()
+   const words=new Map(existing.map(word=>[key(word.w),word]))
+   for(const word of incoming)if(!words.has(key(word.w)))words.set(key(word.w),word)
+   textarea.value=[...words.values()].map(serialize).join('\n')
+   status.textContent=''
+   input.parentElement.querySelector('small')?.remove()
+   const notice=document.createElement('small')
+   notice.role='status'
+   notice.textContent=` ברשימה ${words.size} פריטים. אפשר לבדוק ולערוך לפני השמירה.`
+   input.parentElement.append(notice)
+  }catch{
+   if(isCurrent())status.textContent=idioms?'לא הצלחנו לקרוא את הרשימה. בדקו שבכל שורה יש ניב ופירוש, בלי ניבים כפולים.':'לא הצלחנו לקרוא את הרשימה. בחרו קובץ TXT או CSV עם מילים בשפת ההכתבה.'
+  }
+ }
+}
+function suggestion(w){
+ return found.get(w)||lex[w]||data.list.flatMap(e=>e.words).find(x=>x.w===w)
+}
+async function lookup(w){
+ const known=suggestion(w)
+ if(known?.he&&known?.context&&known.hint||!$('#online')?.checked)return known||{w}
+ async function get(url){
+  try{
+   const r=await fetch(url+encodeURIComponent(w),{signal:AbortSignal.timeout(8000),credentials:'omit'})
+   if(r.ok)return await r.json()
+  }catch{}
+ }
+ const [tr,dict]=await Promise.all([
+  known?.he?null:get('https://api.mymemory.translated.net/get?langpair=en%7Che&q='),
+  get('https://api.dictionaryapi.dev/api/v2/entries/en/')
+ ])
+ const choices=[tr?.responseData?.translatedText,...(Array.isArray(tr?.matches)?tr.matches:[]).filter(x=>+x.match>=.95).map(x=>x.translation)]
+ if(!known?.he&&!choices.some(x=>/[א-ת]/.test(x))){
+  const alt=await get('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=iw&dt=t&q=')
+  choices.push(alt?.[0]?.[0]?.[0])
+ }
+ const he=known?.he||[...new Set(choices.filter(s=>typeof s==='string'&&/[א-ת]/.test(s)&&s.length<90).map(s=>s.replace(/[\u0591-\u05bd\u05bf\u05c1\u05c2\u05c7]/g,'')))].slice(0,4).join('/')
+ const pattern=new RegExp('\\b'+w+'\\b','ig')
+ const examples=Array.isArray(dict)?dict.flatMap(e=>e.meanings.flatMap(m=>m.definitions.map(d=>d.example))).filter(s=>s&&s.length<150&&s.toLowerCase().match(pattern)):[]
+ const x={w,...known,he,hint:known?.hint||examples[1]||examples[0],context:known?.context||examples[0]?.replace(pattern,'___'),examples:examples.slice(0,5)}
+ if(he||x.context)found.set(w,x)
+ return x
+}
+function setupImport(){
+ $('#importer').innerHTML=`
+ <label><input id="online" type="checkbox"> חיפוש מקוון למילים חסרות</label>
+ <p><small>מילים חסרות באנגלית יישלחו לשירותי MyMemory ו־Free Dictionary, ובמידת הצורך גם ל־Google Translate. בדוק את התוצאות לפני השמירה.</small></p>
+ <textarea dir="ltr" rows="3" id="paste" placeholder="play, improve, write"></textarea>
+ <div class="row"><button type="button" id="process">הכנת רשימה</button><small>הפרדה בשורות, פסיקים או טאבים</small></div>
+ <div id="review"></div><small id="singleStatus"></small>`
+ const word=$('#word'),he=$('#he'),status=$('#singleStatus'),review=$('#review')
+ let delay,version=0,batch=0
+ word.oninput=()=>{
+  clearTimeout(delay)
+  const w=norm(word.value),v=++version
+  he.value=suggestion(w)?.he||''
+  status.textContent=''
+  if(!valid(w))return
+  const update=x=>{
+   if(v!==version||!word.isConnected||norm(word.value)!==w)return
+   if(!he.value)he.value=x?.he||''
+   status.textContent=x?.hint?'משפט לדוגמה • '+x.hint:'אין משפט במאגר. אפשר להוסיף משפט ורמז ידנית.'
+  }
+  if(!$('#online').checked||suggestion(w)?.hint)return update(suggestion(w))
+  status.textContent='מחפש פירוש ומשפט…'
+  delay=setTimeout(async()=>{if(word.isConnected&&norm(word.value)===w)update(await lookup(w))},650)
+ }
+ $('#online').onchange=()=>{if(word.value)word.oninput()}
+ $('#process').onclick=()=>prepare($('#paste').value)
+ $('#paste').onpaste=()=>setTimeout(()=>{if(review.isConnected)prepare($('#paste').value)},0)
+ $('#paste').oninput=()=>{batch++;review.innerHTML=''}
+ $('#file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return
+  const raw=await f.text()
+  if(review.isConnected){$('#paste').value=raw;prepare(raw)}
+  e.target.value=''
+ }
+ async function prepare(raw){
+  const run=++batch
+  const rows=new Map(),invalid=[]
+  let duplicates=0
+  const lines=raw.replace(/^\uFEFF/,'').split(/\r?\n/).filter(line=>line.trim())
+  for(const [index,line] of lines.entries()){
+   const parts=(line.match(/"(?:[^"]|"")*"|[^,;\t]+/g)||[])
+    .map(x=>x.trim().replace(/^"|"$/g,'').replaceAll('""','"')).filter(Boolean)
+   if(index===0&&parts.length===2&&norm(parts[0])==='english'&&norm(parts[1])==='hebrew')continue
+   const paired=/[א-ת]/.test(parts[1]||'')
+   for(const part of paired?parts.slice(0,1):parts){
+    const w=norm(part)
+    if(!valid(w)){invalid.push(part);continue}
+    if(rows.has(w)||draft.words.some(x=>x.w===w)){duplicates++;continue}
+    rows.set(w,paired?parts.slice(1).flatMap(value=>value.split(',')).map(value=>value.trim()).join('/'):'')
+   }
+  }
+  const results=[]
+  review.innerHTML='<progress></progress><p></p><button type="button" id="cancelBatch">ביטול</button>'
+  const clear=()=>{batch++;review.innerHTML='';$('#paste').value=''}
+  $('#cancelBatch').onclick=clear
+  for(const [w,manual] of rows){
+   const x={...await lookup(w)}
+   if(run!==batch||!review.isConnected)return
+   if(manual)x.he=manual
+   results.push(x)
+   review.querySelector('progress').value=results.length/rows.size
+   review.querySelector('p').textContent=results.length+' מתוך '+rows.size
+  }
+  const t=+($('input[type=checkbox][value]:checked')?.value||0)
+  const proposed=results.map(x=>x.context?sentence(x,t):{prompt:'',answer:x.w})
+  review.innerHTML='<p>'+rows.size+' מילים • דילגנו על '+duplicates+' כפילויות</p>'+
+   (invalid.length?'<p class="bad">קלט לא תקין: '+esc(invalid.join(', '))+'</p>':'')+
+   '<p>אפשר לערוך את ההצעות. בשדה התרגול מסמנים את החסר באמצעות ___. עריכת משפט או תשובה תקבע נוסח קבוע למילה.</p>'+
+   results.map((x,i)=>'<fieldset><legend><input type="checkbox" checked> <bdi>'+esc(x.w)+'</bdi></legend><div class="fields">'+
+    '<label>פירוש בעברית<input class="meaning" placeholder="נדרש פירוש" value="'+esc(x.he)+'"></label>'+
+    '<label>משפט לדוגמה<input dir="ltr" class="example" value="'+esc(exampleFor(x))+'"></label>'+
+    '<label>משפט לתרגול<input dir="ltr" class="prompt" placeholder="Optional ___" value="'+esc(proposed[i].prompt)+'"></label>'+
+    '<label>תשובה<input dir="ltr" class="solution" value="'+esc(proposed[i].answer)+'"></label></div>'+
+    (!x.context?'<small>ללא משפט יתורגלו רק פירוש ואיות.</small>':'')+'</fieldset>').join('')+
+   '<p class="bad" id="batchError"></p><div class="wrap"><button type="button" id="accept">אישור והוספה</button><button type="button" id="discard">ביטול</button></div>'
+  $('#discard').onclick=clear
+  $('#accept').onclick=()=>{
+   const accepted=[]
+   for(const [i,row] of [...review.querySelectorAll('fieldset')].entries()){
+    if(!row.querySelector('input').checked)continue
+    const [he,hint,context,solution]=[...row.querySelectorAll('.fields input')].map(el=>el.value.trim())
+    if(!he||context&&(!context.includes('___')||!solution)){
+     $('#batchError').textContent='בדוק את הפירוש, הסימון ___ והתשובה עבור '+results[i].w
+     row.scrollIntoView({block:'center'});return
+    }
+    const x=results[i]
+    accepted.push(context===proposed[i].prompt&&solution===proposed[i].answer?{...x,he,hint}:{w:x.w,he,hint,context,solution})
+   }
+   accepted.forEach(put);showWords();clear();status.textContent='נוספו '+accepted.length+' מילים'
+  }
+ }
+}
+</script><script>// Profiles and their study data stay in this browser.
+const profileRegistryKey='quizup-profiles-v1'
+const profileRegistry=JSON.parse(localStorage.getItem(profileRegistryKey)||'null')||
+ {active:'default',profiles:[{id:'default',name:'הפרופיל שלי'}]}
+const currentProfile=profileRegistry.profiles.find(p=>p.id===profileRegistry.active)||profileRegistry.profiles[0]
+const profileDataKey=currentProfile.id==='default'?'quizup1':'quizup1-profile-'+currentProfile.id
+function saveProfileRegistry(){localStorage.setItem(profileRegistryKey,JSON.stringify(profileRegistry))}
+function switchProfile(id){
+ if(id===currentProfile.id)return
+ if(!profileRegistry.profiles.some(p=>p.id===id))return
+ if(document.querySelector('#editor')&&!confirm('מעבר לפרופיל אחר יסגור את הטופס הפתוח. להמשיך?'))return
+ profileRegistry.active=id
+ saveProfileRegistry()
+ location.reload()
+}
+function openProfiles(){
+ const dialog=document.createElement('dialog')
+ dialog.className='profile-dialog'
+ document.body.append(dialog)
+ const close=()=>dialog.close()
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true})
+ function render(){
+  dialog.innerHTML=`<h2>הפרופילים שלי</h2><p>כל פרופיל שומר מבחנים, נקודות והתקדמות בנפרד בדפדפן הזה.</p>
+   <div class="profile-list">${profileRegistry.profiles.map(p=>`<div class="profile-entry"><b>${esc(p.name)}</b>
+    ${p.id===currentProfile.id?'<span>הפרופיל הפעיל</span>':`<button type="button" data-switch="${esc(p.id)}">מעבר</button>`}</div>`).join('')}</div>
+   <form id="profile-form"><label>שם פרופיל<input id="profile-name" required maxlength="40" placeholder="שם חדש"></label>
+   <div class="wrap"><button class="primary" name="action" value="create">יצירת פרופיל</button>
+   <button name="action" value="rename">שינוי שם הפעיל</button></div></form>
+   <small>הפרופילים מקומיים ואינם מסונכרנים בין מכשירים. אין סיסמה לפרופיל.</small>
+   <button type="button" id="profile-close">סגירה</button>`
+  dialog.querySelectorAll('[data-switch]').forEach(b=>b.onclick=()=>switchProfile(b.dataset.switch))
+  dialog.querySelector('#profile-close').onclick=close
+  dialog.querySelector('form').onsubmit=event=>{
+   event.preventDefault()
+   const name=dialog.querySelector('#profile-name').value.trim()
+   if(!name)return
+   if(event.submitter?.value==='rename'){
+    currentProfile.name=name
+    saveProfileRegistry()
+    updateProfileButton()
+    render()
+   }else{
+    const id=crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)
+    profileRegistry.profiles.push({id,name})
+    saveProfileRegistry()
+    switchProfile(id)
+    render()
+   }
+  }
+ }
+ render()
+ dialog.showModal()
+}
+function updateProfileButton(){
+ const button=document.querySelector('#profile-button')
+ button.textContent='👤 '+currentProfile.name
+ button.title='ניהול פרופיל'
+}
+document.querySelector('#profile-button').onclick=openProfiles
+updateProfileButton()
+</script><script>const $=s=>document.querySelector(s), main=$('main')
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const day=(n=0)=>{let d=new Date();d.setDate(d.getDate()+n);return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+const tenses=['עבר פשוט','הווה פשוט','הווה ממושך','עתיד פשוט']
+const fresh=()=>({name:'',date:day(7),times:[0],words:[],seen:[],wrong:[],history:[],best:0})
+const data=JSON.parse(localStorage.getItem(profileDataKey)||'null')||{list:[{...fresh(),name:'אנגלית • מבחן לדוגמה',times:[0,1,2,3],words:Object.values(lex).slice(0,12)}],index:0,xp:0,xpBeforeReset:0,sound:true}
+let exam=data.list[data.index], timer, audio, session, draft, editing
+const save=()=>localStorage.setItem(profileDataKey,JSON.stringify(data))
+if(!Object.hasOwn(data,'xpBeforeReset')){
+ data.xpBeforeReset=data.xp
+ data.xp=0
+ save()
+}
+const exampleFor=x=>x.hint?.trim()||vocabularyExamples.get(x.w)||lex[x.w]?.hint||
+ (x.context?.includes('___')?x.context.replace('___',x.solution||x.w):'')
+const canSpeak=()=>Boolean(window.speechSynthesis&&window.SpeechSynthesisUtterance)
+const dictationLanguages={en:'אנגלית',he:'עברית'}
+const speakButton=(w,lang='en')=>{
+ const label=lang==='he'?'השמעת המילה בעברית':'השמעת המילה באנגלית'
+ return `<span class="pronunciation"><button type="button" class="pronounce" data-word="${esc(w)}" data-language="${lang}" aria-label="${label}" title="${label}"${canSpeak()?'':' disabled'}>🔊</button><small class="speech-status" role="status"></small></span>`
+}
+let activeSpeech
+if(canSpeak())speechSynthesis.getVoices()
+main.addEventListener('click',event=>{
+ const button=event.target.closest('.pronounce')
+ if(!button||!canSpeak())return
+ const status=button.nextElementSibling
+ const previous=activeSpeech
+ activeSpeech=null
+ if(previous)previous.status.textContent=''
+ speechSynthesis.cancel()
+ const language=button.dataset.language==='he'?'he':'en'
+ const locale=language==='he'?'he-IL':'en-US'
+ const voices=speechSynthesis.getVoices().filter(voice=>{
+  const prefix=voice.lang.toLowerCase().split(/[-_]/)[0]
+  return prefix===language||(language==='he'&&prefix==='iw')
+ })
+ const preferred=voice=>voice.lang.replace('_','-').toLowerCase()===locale.toLowerCase()
+ const voice=voices.find(voice=>voice.localService&&preferred(voice))||
+  voices.find(voice=>voice.localService)||voices.find(preferred)||voices[0]
+ const utterance=new SpeechSynthesisUtterance(button.dataset.word)
+ utterance.lang=voice?.lang||locale
+ if(voice)utterance.voice=voice
+ activeSpeech={utterance,status}
+ status.textContent='מכין השמעה…'
+ utterance.onstart=()=>{
+  if(activeSpeech?.utterance===utterance)status.textContent='משמיע…'
+ }
+ function complete(message){
+  if(activeSpeech?.utterance!==utterance)return
+  activeSpeech=null
+  status.textContent=message
+ }
+ utterance.onend=()=>complete('ההשמעה הסתיימה')
+ utterance.onerror=event=>complete(event.error==='language-unavailable'||event.error==='voice-unavailable'?
+  'אין קול זמין בשפה שנבחרה.':'ההשמעה נכשלה. אפשר לנסות שוב.')
+ speechSynthesis.speak(utterance)
+})
+function sound(){ $('#sound').textContent=data.sound?'🔊':'🔇' }
+$('#sound').onclick=()=>{data.sound=!data.sound;save();sound()};sound()
+function beep(ok){
+ if(!data.sound||!window.AudioContext)return
+ audio??=new AudioContext()
+ const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime
+ o.connect(g);g.connect(audio.destination);o.frequency.value=ok?585:285
+ o.frequency.setValueAtTime(ok?880:175,t+.09);g.gain.value=.08;g.gain.exponentialRampToValueAtTime(.001,t+.32);o.start();o.stop(t+.33)
+}
+function page(html,tab=0){
+ if(tab!==-1){session=null;$('#celebration').replaceChildren()}
+ clearInterval(timer)
+ $('#tabs').innerHTML=['הבית שלי','המבחנים שלי','הישגים'].map((n,i)=>`<button class="${tab===i?'active':''}" onclick="${['home()','exams()','awards()'][i]}">${n}</button>`).join('')
+ main.innerHTML=html;window.scrollTo(0,0)
+}
+const days=e=>Math.round((Date.parse(e.date)-Date.parse(day()))/86400000)
+const remaining=e=>days(e)<0?'המבחן עבר':!days(e)?'המבחן היום':days(e)==1?'המבחן מחר':'עוד '+days(e)+' ימים'
+const bar=p=>`<div class="bar"><div style="width:${p}%"></div></div>`
+const pointsPerAnswer=1, pointsPerLevel=500
+const level=()=>1+Math.floor(data.xp/pointsPerLevel)
+const levelProgress=()=>data.xp%pointsPerLevel
+const previousLevel=()=>1+Math.floor(data.xpBeforeReset/100)
+const unlockedSkins=()=>previousLevel()+level()-1
+const skinHue=n=>Math.round((200+(n-1)*137.508)%360)
+const skins=[
+ {type:'robot',name:'רובוט'},
+ {type:'cat',name:'חתול חלל'},
+ {type:'astronaut',name:'אסטרונאוט'},
+ {type:'alien',name:'חייזר'}
+]
+const skinFor=n=>skins[(n-1)%skins.length]
+const skinName=n=>n<=skins.length?skinFor(n).name:`${skinFor(n).name} · עיצוב ${n}`
+function skinPreview(n){
+ return `<span class="mascot mascot-${skinFor(n).type}" style="--skin-hue:${skinHue(n)}" aria-hidden="true">
+ <span class="mascot-head"><span class="mascot-face"><span class="mascot-eyes"></span><span class="mascot-mouth"></span></span></span>
+ <span class="mascot-body"></span><span class="mascot-arm"></span></span>`
+}
+function equipSkin(n){
+ if(!Number.isInteger(n)||n<1||n>unlockedSkins())return
+ data.skin=n
+ save()
+ renderSkin()
+}
+function renderSkin(){
+ const avatar=$('header .avatar'),n=data.skin||1
+ avatar.dataset.skin=n
+ avatar.title=skinName(n)
+ avatar.innerHTML=skinPreview(n)
+}
+function animateAnswer(ok){
+ const n=data.skin||1
+ const stage=$('#celebration')
+ stage.innerHTML=`<div class="mascot-reaction ${ok?'mascot-celebration':'mascot-mistake'}">${ok?'<span class="mascot-spark">✦</span>':''}${skinPreview(n)}${ok?'<span class="mascot-spark">✧</span>':'<span class="mascot-question">?</span>'}</div>`
+ const animation=stage.firstElementChild
+ animation.addEventListener('animationend',event=>{
+  if(event.target===animation)animation.remove()
+ })
+}
+const newButton='<button class="primary" onclick="edit()">＋ מבחן חדש</button>'
+const savedTestLabels={
+ daily:'תרגול יומי',dictation:'הכתבה',idioms:'ניבים וביטויים',sample:'מבחן לדוגמה',
+ translate:'מאנגלית לעברית',reverse:'מעברית לאנגלית',mixed:'תרגול מעורב',retry:'תרגול חוזר של טעויות'
+}
+const choiceKey=reverse=>reverse==='mixed'?'mixed':reverse?'reverse':'translate'
+function resumeTest(key){
+ const saved=exam.pausedTests?.[key]
+ if(!saved)return false
+ session=structuredClone(saved)
+ if(session.remainingMs!==undefined)session.end=Date.now()+session.remainingMs
+ if(session.sample)showSampleExam()
+ else ask()
+ return true
+}
+function savePausedTest(s){
+ (exam.pausedTests??={})[s.key]=structuredClone(s)
+ save()
+}
+function pausedTestButtons(){
+ return Object.keys(exam.pausedTests||{}).filter(key=>Object.hasOwn(savedTestLabels,key))
+  .map(key=>`<button onclick="resumeTest('${key}')">המשך ${savedTestLabels[key]}</button>`).join('')
+}
+function plan(){
+ let pool=exam.words.filter(x=>!exam.seen.includes(x.w))
+ if(!pool.length)pool=exam.words.filter(x=>exam.wrong.includes(x.w))
+ if(!pool.length){
+ const offset=(exam.reviewOffset||0)%exam.words.length
+ pool=exam.words.slice(offset).concat(exam.words.slice(0,offset))
+ }
+ return pool.slice(0,Math.min(10,Math.max(4,Math.ceil(pool.length/Math.max(1,days(exam))))))
+}
+function chart(){
+ const scores=exam.history.slice(-8),pts=scores.map((x,i)=>[45+i*515/Math.max(scores.length-1,1),129-x.score*1.09])
+ return `<svg class="chart" viewBox="0 0 590 155" preserveAspectRatio="none" direction="ltr">
+ ${[0,50,100].map(x=>`<text x="0" y="${134-x*1.09}" fill="#99acc9" font-size="13">${x}%</text><path stroke="#304261" stroke-dasharray="5 5" d="M45 ${129-x*1.09}h530"/>`).join('')}
+ <polyline points="${pts.join(' ')}" fill="none" stroke="#42f1d6" stroke-width="4"/>
+ ${pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="5" fill="#42f1d6"/><text x="${x}" y="${y-8}" fill="white" text-anchor="middle">${scores[i].score}%</text><text x="${x}" y="151" font-size="11" fill="#a6b6d2" text-anchor="middle">${dateText(scores[i].date)}</text>`).join('')}
+ ${!pts.length?'<rect x="112" y="52" width="390" height="38" rx="16" fill="#1a2c49"/><text x="307" y="77" text-anchor="middle" fill="#cee0fc">אחרי התרגול הראשון יופיע כאן הגרף שלך</text>':''}</svg>`
+}
+function diff(h=exam.history){
+ if(h.length<2)return 'השוואה תופיע אחרי שני תרגולים'
+ let n=h.at(-1).score-h.at(-2).score
+ return n?(n>0?'עלייה':'ירידה')+' של '+Math.abs(n)+' נקודות אחוז מהתרגול הקודם':'אותו דיוק כמו בתרגול הקודם'
+}
+function medals(){return [['🚀','תרגול ראשון',data.list.some(e=>e.history.length)],['🎯','תרגול מושלם',data.list.some(e=>e.history.some(h=>h.score===100))],['⚡','חמש תשובות בדקה',data.list.some(e=>e.best>=5)],['🏅','הגעה לרמה 2',Math.max(level(),previousLevel())>1]]}
+ function homeUpcoming(){
+  const upcoming=data.list.map((e,i)=>({e,i})).filter(({e})=>days(e)>=0)
+   .sort((a,b)=>a.e.date.localeCompare(b.e.date)||a.e.name.localeCompare(b.e.name,'he'))
+  return `<section class="home-upcoming"><div class="row"><h2>המבחנים הקרובים</h2><button type="button" onclick="exams(false)">כל המבחנים ←</button></div>
+   ${upcoming.length?upcoming.slice(0,5).map(({e,i})=>{
+    const status=examStatus(e),label=examGroups.find(([key])=>key===status)[1]
+    return `<div class="home-exam-row group-${status}"><div><span class="home-exam-date"><span class="group-dot"></span>${label}</span>
+     <h3>${esc(e.name)}</h3><small>${dateText(e.date)} • ${e.words.length} מילים</small></div>
+     <button type="button" onclick="selectExam(${i})" aria-label="פתיחת ${esc(e.name)}">פתיחת המבחן</button></div>`
+   }).join(''):'<p>אין מבחנים קרובים כרגע.</p>'}
+   ${upcoming.length>5?`<small>ועוד ${upcoming.length-5} מבחנים ברשימה המלאה</small>`:''}</section>`
+ }
+ function home(){
+ calendarMode=false
+  if(!exam)return page(`<section class="row"><h1>נתחיל במבחן הראשון?</h1>${newButton}</section>${homeUpcoming()}`)
+ const n=exam.words.length,k=exam.seen.length
+  page(`<div class="row"><div><h1>היי ${currentProfile.id==='default'&&currentProfile.name==='הפרופיל שלי'?'':esc(currentProfile.name)+' '}👋</h1><p>מה נלמד היום?</p></div>${newButton}</div>
+  ${homeUpcoming()}
+  <div class="grid"><section class="hero"><div class="tag">◷ &nbsp; ${remaining(exam)}</div>
+ <h2>${esc(exam.name)}</h2><p>${dateText(exam.date)} &nbsp; • &nbsp; ${n} מילים</p>
+ <div class="progress"><div class="row"><b>התקדמות במילים</b><span>${k} מתוך ${n}</span></div>${bar(k/n*100)}</div>
+ <div class="wrap">${pausedTestButtons()}</div>
+ ${exam.idioms?'<button class="primary" onclick="start()">▶ התחלת מבחן אמריקאי בניבים וביטויים</button>':exam.dictation?`<button class="primary" onclick="start()">▶ &nbsp; התחלת הכתבה ב${dictationLanguages[exam.dictation]}</button>`:`<button class="primary" onclick="start()">▶ &nbsp; התחלת תרגול יומי</button> <small> &nbsp; כ־10 דקות</small>
+ <div class="quiz-directions">
+ <b>תרגול אמריקאי</b>
+ <div class="wrap"><button class="active" onclick="multiple()">מאנגלית לעברית</button>
+ <button class="active" onclick="multiple(exam.words,true)">מעברית לאנגלית</button>
+ <button class="active" onclick="multiple(exam.words,'mixed')">תרגול מעורב</button></div></div>
+ <div style="margin-top:12px"><button onclick="prepareSampleExam()">הכנת מבחן לדוגמה</button></div>
+ <details style="margin-top:15px"><summary>המילים להיום (${plan().length})</summary>
+ ${plan().map(x=>`<div class="item"><div class="wrap"><bdi>${esc(x.w)}</bdi>${speakButton(x.w)}</div>
+ ${exampleFor(x)?`<p dir="ltr">${esc(exampleFor(x))}</p>`:''}</div>`).join('')}</details>`}</section>
+ <section class="level"><div class="row"><h2>הרמה שלי</h2><div class="symbol">🏆</div></div>
+ <div><div class="row"><b class="big">רמה ${level()}</b><span>${data.xp} נקודות</span></div>${bar(levelProgress()/pointsPerLevel*100)}<small>עוד ${pointsPerLevel-levelProgress()} נקודות לרמה הבאה</small></div>
+ <div class="medals">${medals().map(([icon,title,on])=>`<div title="${title}" class="symbol ${on?'':'locked'}">${icon}</div>`).join('')}<button class="plain" onclick="awards()">הכול ←</button></div></section>
+ <section><div class="row"><h2>ההתקדמות שלי</h2><small>דיוק בתרגולים</small></div>${chart()}<small>${diff()}</small></section>
+ ${exam.dictation||exam.idioms?'':`<section class="bonus"><div class="row"><span>אתגר בונוס</span><div class="symbol">⚡</div></div><h2 class="big">אתגר 60 השניות</h2><p>כמה תשובות נכונות תספיק בדקה?</p><b>🏆 &nbsp; שיא אישי &nbsp; ${exam.best}</b><button onclick="start(true)">התחלת האתגר ←</button></section>`}</div>`)
+}
+function awards(){
+ const unlocked=unlockedSkins()
+ page(`<h1>ההישגים שלי</h1><div class="stack"><section>רמה ${level()} • ${data.xp} נקודות${bar(levelProgress()/pointsPerLevel*100)}<p>כל תשובה נכונה שווה נקודה אחת. כל ${pointsPerLevel} נקודות עולים רמה.</p></section>
+ ${medals().map(([icon,title,on])=>`<section class="row"><div class="wrap"><div class="symbol ${on?'':'locked'}">${icon}</div><b>${title}</b></div><span>${on?'הושג':'עדיין נעול'}</span></section>`).join('')}
+ <section><h2>סקינים לדמות</h2><div class="wrap skin-list">${Array.from({length:unlocked},(_,i)=>`<button type="button" aria-pressed="${(data.skin||1)===i+1}" onclick="equipSkin(${i+1});document.querySelectorAll('.skin-list button').forEach(button=>button.setAttribute('aria-pressed',button===this))">${skinPreview(i+1)} ${skinName(i+1)}</button>`).join('')}</div><small>${skinName(unlocked+1)} נפתח ברמה ${level()+1}</small></section>
+ <section>מדליות רמה<div class="wrap">${Array.from({length:Math.max(level(),previousLevel())-1},(_,i)=>`<div class="chip">🏅 רמה ${i+2}</div>`).join('')||'המדליה הראשונה מחכה ברמה 2'}</div></section></div>`,2)
+}
+function selectExam(i){data.index=i;exam=data.list[i];save();home()}
+let calendarMode=false, month=day().slice(0,7)
+const dateText=iso=>iso.split('-').reverse().join('/')
+function parseDate(text){
+ const iso=text.split('/').reverse().join('-')
+ const d=new Date(iso+'T00:00:00Z')
+ return /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(iso)&&!iso.startsWith('0000')&&Number.isFinite(+d)&&d.toISOString().slice(0,10)===iso?iso:''
+}
+ let examFilter='all'
+ function examStatus(e){
+  const n=days(e)
+  return n<0?'past':n===0?'today':n===1?'tomorrow':n<=3?'soon':'later'
+ }
+ const examGroups=[['today','היום'],['tomorrow','מחר'],['soon','בעוד 2–3 ימים'],['later','בעוד יותר מ־3 ימים'],['past','מבחנים שכבר עברו']]
+ function examCard(e,i){
+  const past=examStatus(e)==='past'
+  return `<section class="row exam-card ${past?'exam-past':''}"><div><h3>${esc(e.name)}</h3><p>${dateText(e.date)} • ${remaining(e)} • ${e.words.length} מילים</p></div><div class="wrap"><button onclick="removeExam(${i})">מחיקה</button><button onclick="edit(${i})">עריכה</button><button class="primary" onclick="selectExam(${i})">בחירת מבחן</button></div></section>`
+ }
+ function examList(){
+  const entries=data.list.map((e,i)=>({e,i}))
+  return examGroups.filter(([key])=>examFilter==='all'||examFilter===key||(examFilter==='future'&&key!=='past'))
+   .map(([key,label])=>{
+    const group=entries.filter(({e})=>examStatus(e)===key)
+     .sort((a,b)=>(key==='past'?b.e.date.localeCompare(a.e.date):a.e.date.localeCompare(b.e.date))||a.e.name.localeCompare(b.e.name,'he'))
+    return group.length?`<div class="exam-group group-${key} ${key==='past'?'past-group':''}"><h2><span class="group-dot" aria-hidden="true"></span>${label} <small>(${group.length})</small></h2>${group.map(({e,i})=>examCard(e,i)).join('')}</div>`:''
+   }).join('')||'<p>אין מבחנים להצגה בסינון הזה</p>'
+ }
+ function changeExamList(){
+  examFilter=$('#exam-filter').value
+  exams(false)
+ }
+ function exams(cal=calendarMode,delta=0){
+ calendarMode=cal
+ const first=new Date(month+'-01T12:00:00')
+ first.setMonth(first.getMonth()+delta)
+ const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+ month=iso(first).slice(0,7)
+ const cells=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','שבת'].map(x=>`<b class="center">${x}</b>`)
+ for(let i=0;i<first.getDay();i++)cells.push('<div></div>')
+ const entries=i=>`<button class="event" onclick="edit(${i})">${esc(data.list[i].name)}</button><button aria-label="מחיקת מבחן" onclick="removeExam(${i})">×</button>`
+ for(let d=new Date(first);iso(d).startsWith(month);d.setDate(d.getDate()+1)){
+ const key=iso(d)
+ cells.push(`<div class="cell ${key===day()?'today':''}" onclick="if(event.target===this)edit(undefined,'${key}')">
+ <button class="day" title="הוספת מבחן" onclick="edit(undefined,'${key}')">${d.getDate()} ＋</button>
+ ${data.list.map((e,i)=>e.date===key?`<div class="eventRow">${entries(i)}</div>`:'').join('')}</div>`)
+ }
+ page(`<div class="row"><h1>המבחנים שלי</h1><div class="wrap"><button class="${cal?'':'active'}" onclick="exams(false)">רשימה</button><button class="${cal?'active':''}" onclick="exams(true)">לוח שנה</button>${newButton}</div></div>
+ ${cal?`<section class="stack"><div class="row"><h2>${first.toLocaleDateString('he-IL',{month:'long',year:'numeric'})}</h2><div class="wrap"><button onclick="exams(true,-1)">הקודם</button><button onclick="month=day().slice(0,7);exams()">היום</button><button onclick="exams(true,1)">הבא</button></div></div>
+ <p>לחץ על יום להוספת מבחן, או על שם מבחן לעריכה ולבחירה. הסימן × מיועד למחיקה.</p><div style="overflow:auto"><div class="calendar">${cells.join('')}</div></div></section>`:
+   `<div class="stack"><section><div class="fields">
+   <label>סינון <select id="exam-filter" onchange="changeExamList()">
+     ${[['all','כל המבחנים'],['future','היום והעתידיים'],...examGroups].map(([v,l])=>`<option value="${v}" ${examFilter===v?'selected':''}>${l}</option>`).join('')}</select></label>
+     </div><small>המבחנים מוצגים לפי הקרוב ביותר תחילה.</small></section>
+     ${examList()}</div>`}`,1)
+}
+function removeExam(i){
+ if(!confirm('למחוק את המבחן ״'+data.list[i].name+'״ ואת היסטוריית התרגול שלו?'))return
+ data.list.splice(i,1)
+ data.index=Math.max(0,data.list.indexOf(exam));exam=data.list[data.index];save();exams()
+}
+function edit(i,date){
+ editing=i;draft=i===undefined?fresh():structuredClone(data.list[i])
+ if(date)draft.date=date
+ page(`<section class="box"><h1>${i===undefined?'מבחן חדש':'עריכת מבחן'}</h1>
+ <form class="stack" id="editor"><div class="editor-actions wrap"><button type="submit" class="primary">שמירת המבחן</button><button type="button" onclick="exams()">ביטול</button></div><div class="fields"><label>שם המבחן<input id="title" required maxlength="50" value="${esc(draft.name)}" placeholder="אנגלית – יחידה 1"></label><div><label for="date">תאריך המבחן</label><div style="display:flex;position:relative;gap:5px"><input required dir="ltr" id="date" maxlength="10" placeholder="DD/MM/YYYY" value="${dateText(draft.date)}"><button type="button" id="pick" aria-label="בחירת תאריך">📅</button><input type="date" id="picker" aria-hidden="true" tabindex="-1" style="opacity:0;pointer-events:none;position:absolute;left:0;bottom:0;width:1px;padding:0" value="${draft.date}"></div></div></div>
+ <label>סוג מבחן <select id="exam-type" ${i===undefined?'':'disabled'}>
+ <option value="">אוצר מילים ודקדוק</option><option value="he" ${draft.dictation==='he'?'selected':''}>הכתבה בעברית</option><option value="en" ${draft.dictation==='en'?'selected':''}>הכתבה באנגלית</option><option value="idioms" ${draft.idioms?'selected':''}>ניבים וביטויים</option></select></label>
+ <div id="idiom-fields" hidden><label>ניבים ופירושים<textarea id="idiom-list" rows="8" dir="rtl" spellcheck="false">${draft.idioms?esc(draft.words.map(x=>x.w+' | '+x.he).join('\n')):''}</textarea></label>
+ <label>העלאת קובץ ניבים <input id="idiom-file" type="file" accept=".txt,.csv"></label>
+ <small>בקובץ TXT כתבו ניב ופירוש בכל שורה, עם | ביניהם. בקובץ CSV השתמשו בשתי עמודות.</small></div>
+ <div id="dictation-fields" hidden><label>מילים להכתבה<textarea id="dictation-words" rows="7" dir="auto" spellcheck="false">${draft.dictation?esc(draft.words.map(x=>x.w).join('\n')):''}</textarea></label>
+ <label>העלאת קובץ מילים להכתבה <input id="dictation-file" type="file" accept=".txt,.csv"></label>
+ <small>כתבו מילה או ביטוי בכל שורה. אפשר גם להפריד בפסיקים או לטעון קובץ TXT או CSV.</small></div>
+ <div id="vocabulary-fields"><b>אילו זמנים לתרגל?</b><div class="wrap">${tenses.map((x,j)=>`<label><input type="checkbox" value="${j}" ${draft.times.includes(j)?'checked':''}> ${x}</label>`).join('')}</div>
+ <div><h2>רשימת מילים</h2><p>הקלד מילה באנגלית לקבלת הצעה מהמילון המקומי. אפשר להפריד פירושים חלופיים בלוכסן.</p></div>
+ <div id="importer"></div>
+ <div class="fields"><label>מילה באנגלית<input dir="ltr" id="word" autocomplete="off"></label><label>פירוש בעברית<input id="he"></label></div>
+ <details id="custom"><summary>משפט להשלמה ורמז משלך</summary><p>למילה מחוץ למאגר אפשר להוסיף משפט עם ___ במקום המילה. בלי משפט נתרגל פירוש ואיות בלבד.</p>
+ <label>משפט באנגלית<input dir="ltr" id="context" placeholder="I ___ a book every day."></label><label>התשובה במשפט<input dir="ltr" id="solution" placeholder="read"></label><label>משפט לדוגמה<input dir="ltr" id="hint"></label></details>
+ <div class="wrap"><button type="button" onclick="addWord()">＋ הוספת מילה</button><label>ייבוא קובץ טקסט או CSV<input id="file" type="file" accept=".txt,.csv"></label></div>
+ <small>שורה לכל מילה, עם פירוש אחרי פסיק או טאב. מילים מוכרות אפשר לייבא גם ללא פירוש.</small>
+ <div id="list"></div></div><div id="message" class="bad" role="alert"></div>
+ <div class="row"><button class="primary">שמירת המבחן</button>${calendarMode&&i!==undefined?`<button type="button" onclick="selectExam(${i})">תרגול המבחן השמור</button>`:""}<button type="button" onclick="exams()">ביטול</button></div></form></section>`,1)
+ const type=$('#exam-type')
+ type.onchange=()=>{
+  $('#vocabulary-fields').hidden=Boolean(type.value)
+  $('#idiom-fields').hidden=type.value!=='idioms'
+  $('#dictation-fields').hidden=!type.value||type.value==='idioms'
+  $('#dictation-words').dir=type.value==='he'?'rtl':'ltr'
+  $('#message').textContent=''
+ }
+ type.onchange()
+ if(!draft.dictation&&!draft.idioms)showWords()
+ const field=$('#date'),picker=$('#picker')
+ field.oninput=()=>{
+  field.setCustomValidity('')
+  picker.value=parseDate(field.value)
+ }
+ picker.onchange=()=>{if(picker.value){field.value=dateText(picker.value);field.setCustomValidity('')}}
+ $('#pick').onclick=()=>picker.showPicker?picker.showPicker():picker.click()
+ setupImport()
+ setupWordListFile($('#idiom-file'),$('#idiom-list'),type)
+ setupWordListFile($('#dictation-file'),$('#dictation-words'),type)
+ for(let id of ['word','he','context','solution','hint'])$('#'+id).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addWord()}}
+ $('#editor').onsubmit=e=>{
+ e.preventDefault()
+ if(type.value==='idioms'){
+  const words=parseIdioms($('#idiom-list').value)
+  if(!words){
+   $('#message').textContent='יש להזין לפחות ניב אחד עם פירוש. הפרידו ביניהם בסימן |, והזינו כל ניב פעם אחת.'
+   return
+  }
+  draft.idioms=true
+  draft.words=words
+ }else if(type.value){
+  const words=parseDictationWords($('#dictation-words').value,type.value)
+  if(!words){
+   $('#message').textContent='יש להזין לפחות מילה אחת ב'+dictationLanguages[type.value]+' ולבדוק שכל הרשימה באותה שפה.'
+   return
+  }
+  draft.dictation=type.value
+  draft.words=words
+ }else{
+ if($('#review').childElementCount||$('#paste').value.trim()){
+ if(!$('#review').childElementCount)$('#process').click()
+ $('#review').scrollIntoView();return
+ }
+ if(($("#word").value||$('#he').value)&&!addWord())return
+ draft.times=[...document.querySelectorAll('input[value][type=checkbox]:checked')].map(x=>+x.value)
+ delete draft.dictation
+ }
+ draft.name=$('#title').value.trim();draft.date=parseDate(field.value)
+ if(!draft.date){
+  field.setCustomValidity('יש להזין תאריך תקין בפורמט DD/MM/YYYY, לדוגמה 22/12/2026')
+  field.reportValidity()
+  return
+ }
+ if(!draft.dictation&&!draft.idioms&&(!draft.times.length||!draft.words.length||!draft.name)){$('#message').textContent='יש למלא שם, לבחור זמן ולהוסיף לפחות מילה אחת';return}
+ for(let key of ['seen','wrong'])draft[key]=draft[key].filter(w=>draft.words.some(x=>x.w===w))
+ const index=editing??data.list.length;data.list[index]=draft
+ if(calendarMode){data.index=index;exam=draft;save();month=draft.date.slice(0,7);exams()}else selectExam(index)
+ }
+}
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g,' ')
+function parseIdioms(raw){
+ const words=new Map()
+ for(const line of raw.split(/\r?\n/).filter(line=>line.trim())){
+  const [w,he,...extra]=line.split('|').map(value=>value.trim())
+  if(!w||!he||extra.length||words.has(norm(w)))return null
+  words.set(norm(w),{w,he})
+ }
+ return words.size?[...words.values()]:null
+}
+const dictationKey=s=>norm(s.normalize('NFC').replace(/[\u0591-\u05BD\u05BF-\u05C2\u05C4\u05C5\u05C7]/g,'')
+ .replace(/[’‘׳]/g,"'").replace(/[“”״]/g,'"').replace(/[־–—]/g,'-'))
+function parseDictationWords(raw,lang){
+ const entries=raw.split(/[,;\r\n\t]+/).map(value=>value.trim()).filter(Boolean)
+ const alphabet=lang==='he'?/^["'א-ת][א-ת "'-]*$/u:/^[a-z][a-z "'-]*$/u
+ const unique=new Map()
+ for(const word of entries){
+  const key=dictationKey(word)
+  if(word.length>100||!alphabet.test(key)||!/[a-zא-ת]/.test(key))return null
+  if(!unique.has(key))unique.set(key,{w:word})
+ }
+ return unique.size?[...unique.values()]:null
+}
+const valid=w=>w.length<=100&&/^[a-z][a-z' -]*$/.test(w)
+function put(x){const i=draft.words.findIndex(y=>y.w===x.w);draft.words[i<0?draft.words.length:i]=x}
+function addWord(){
+ const [w,he,context,solution,hint]=['word','he','context','solution','hint'].map(id=>$('#'+id).value.trim()),key=norm(w)
+ if(!valid(key)||!he||(context&&!context.includes('___'))){
+ $('#message').textContent='בדוק שהמילה באנגלית, שהוספת פירוש ושבמשפט מותאם יש ___';return false}
+ put(context?{w:key,he,context,solution:solution||key,hint}:{...suggestion(key),w:key,he,hint:hint||suggestion(key)?.hint})
+ for(let id of ['word','he','context','solution','hint','message']){if(id==='message')$('#message').textContent='';else $('#'+id).value=''}
+ showWords();$('#singleStatus').textContent='';$('#word').focus();return true
+}
+function showWords(){
+ $('#list').innerHTML='<b>'+draft.words.length+' מילים</b>'+draft.words.map((x,i)=>`<div class="item">
+ <div class="row"><div class="wrap"><bdi>${esc(x.w)}</bdi>${speakButton(x.w)}</div><div>${esc(x.he)} ${x.context?'':' • פירוש ואיות'}</div><button type="button" onclick="draft.words.splice(${i},1);showWords()">הסרה</button></div>
+ <label>משפט לדוגמה<input dir="ltr" value="${esc(exampleFor(x))}" oninput="draft.words[${i}].hint=this.value" onkeydown="if(event.key==='Enter')event.preventDefault()"></label></div>`).join('')
+}
+function sentence(x,t){
+ if(x.examples?.length>1&&!x.past){
+ const sample=x.examples[(exam?.history.length||0)%x.examples.length]
+ return {prompt:sample.replace(new RegExp('\\b'+x.w+'\\b','ig'),'___'),answer:x.w,why:'לפי ההקשר במשפט'}
+ }
+ if(!x.past)return {prompt:x.context,answer:x.solution||x.w,why:'לפי ההקשר במשפט'}
+ const tail=x.context.replace(/\bmy\b/g,'her')
+ const [prompt,answer,why]=[
+ ['Yesterday I ___ '+x.context+'.',x.past,'המילה Yesterday מציינת אתמול, לכן נשתמש בעבר פשוט.'],
+ ['Every week she ___ '+tail+'.',x.s,'זה הרגל קבוע. בהווה פשוט עם she מוסיפים לפועל סיומת מתאימה.'],
+ ['Right now I ___ '+x.context+'.','am '+x.ing,'הפעולה מתרחשת עכשיו. אחרי I כותבים am ופועל עם הסיומת ing.'],
+ ['Tomorrow I ___ '+x.context+'.','will '+x.w,'לתרגול עתיד פשוט כותבים will ואחריו הפועל בצורת הבסיס.']
+ ][t]
+ const alternate=['Last week I','Every Monday she','At the moment I','Next week I'][t]
+ return {prompt:exam?.history.length%2?prompt.replace(/^Yesterday I|^Every week she|^Right now I|^Tomorrow I/,alternate):prompt,answer,why:why.replace('המילה Yesterday מציינת אתמול','המשפט מתאר פעולה שהסתיימה')}
+}
+function shuffle(xs){let a=[...xs];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function prepareSampleExam(){
+ if(resumeTest('sample'))return
+ page(`<section class="box stack"><h1>הכנת מבחן לדוגמה</h1><p>${esc(exam.name)}</p>
+ <form id="sample-exam" class="stack"><label>מספר שאלות <select name="count"><option>5</option><option selected>10</option><option>20</option></select></label>
+ <label>סוג מבחן <select name="direction"><option value="worksheet">אוצר מילים ודקדוק</option><option value="mixed">תרגום בשני הכיוונים</option><option value="he">מאנגלית לעברית</option><option value="en">מעברית לאנגלית</option></select></label>
+ <p>הציון והתשובות הנכונות יופיעו בסוף המבחן.</p><div class="wrap"><button class="primary">התחלת מבחן</button><button type="button" onclick="home()">חזרה לבית</button></div></form></section>`)
+ $('#sample-exam').onsubmit=event=>{
+  event.preventDefault()
+  const {count,direction}=event.currentTarget.elements
+  startSampleExam(+count.value,direction.value)
+ }
+}
+function startSampleExam(count,direction){
+ if(direction==='worksheet'){
+  const sections=worksheetSections(count)
+  session={key:'sample',multiple:true,sample:true,sections,questions:sections.flatMap(section=>section.questions),results:[]}
+  showSampleExam()
+  return
+ }
+ multiple(shuffle(exam.words).slice(0,count),direction==='mixed'?'mixed':direction==='en',null,true)
+}
+function worksheetSections(count){
+ const words=shuffle(exam.words)
+ const meanings=new Set()
+ const matching=words.filter(x=>{
+  const alternatives=x.he.split('/').map(norm).filter(Boolean)
+  if(!alternatives.length||alternatives.some(value=>meanings.has(value)))return false
+  alternatives.forEach(value=>meanings.add(value))
+  return true
+ })
+ const completions=words.flatMap(x=>{
+  const escaped=x.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+  const pattern=new RegExp('\\b'+escaped+'\\b','gi')
+  const text=exampleFor(x)
+  const matches=text.match(pattern)
+  return matches?.length===1&&!text.includes('___')?
+   [{x,prompt:text.replace(pattern,'___'),answer:matches[0]}]:[]
+ })
+ const sections=[
+  {kind:'completion',title:'השלמת משפטים',instructions:'השלימו את המשפטים בעזרת מחסן המילים. השתמשו בכל מילה פעם אחת.',pool:completions},
+  {kind:'verbs',title:'הטיית פעלים בהווה פשוט',instructions:'כתבו את הפועל שבסוגריים בגוף שלישי יחיד. שימו לב לסיומות s, es ו־ies.',pool:shuffle(presentSimpleQuestions).map(([prompt,answer])=>({prompt,answer}))},
+  {kind:'parts',title:'זיהוי חלקי דיבר',instructions:'העתיקו מהמשפט את המילה שמתאימה לחלק הדיבר המבוקש.',pool:shuffle(partsOfSpeechQuestions).map(([mode,prompt,answer])=>({mode,prompt,answer}))},
+  {kind:'matching',title:'התאמת מילים לפירושים',instructions:'ליד כל פירוש כתבו את המספר של המילה המתאימה ממחסן המילים.',pool:matching.length>1?matching.map(x=>({x,prompt:x.he})):[]}
+ ]
+ for(const section of sections)section.questions=[]
+ for(let i=0;i<count;i++){
+  const section=sections.find(section=>section.questions.length<section.pool.length&&
+   !sections.some(other=>other.pool.length>other.questions.length&&other.questions.length<section.questions.length))
+  if(!section)break
+  section.questions.push(section.pool[section.questions.length])
+ }
+ for(const section of sections){
+  if(section.kind==='completion')section.bank=shuffle(section.questions.map(q=>q.answer))
+  if(section.kind==='matching'&&section.questions.length){
+   const entries=section.questions.length===1?section.pool.slice(0,2):section.questions
+   section.bank=shuffle(entries.map(q=>q.x.w))
+   section.questions=shuffle(section.questions).map(q=>({...q,answer:String(section.bank.indexOf(q.x.w)+1),
+    reviewAnswer:q.x.w}))
+  }
+ }
+ return sections.filter(section=>section.questions.length)
+}
+function showSampleExam(){
+ const {questions,sections,paperAnswers=[]}=session
+ const blank=(i,numeric=false)=>`<input class="paper-entry" type="text" dir="ltr" name="question-${i}" value="${esc(paperAnswers[i])}" aria-label="תשובה לשאלה ${i+1}" ${numeric?'inputmode="numeric"':''} autocomplete="off" spellcheck="false"><span class="paper-blank" aria-hidden="true"></span>`
+ let number=0
+ const worksheet=sections?.map(section=>`<section class="paper-section">
+ <div class="paper-section-heading"><h2>${section.title}</h2><p>${section.instructions}</p>
+ ${section.bank?.length?`<p class="paper-bank" dir="ltr"><b>Word Bank</b> · ${section.bank.map((word,i)=>`<bdi>${section.kind==='matching'?(i+1)+'. ':''}${esc(word)}</bdi>`).join(' · ')}</p>`:''}</div>
+ <ol class="paper-lines" start="${number+1}">${section.questions.map(q=>{
+  const i=number++
+  const [before,after]=q.prompt.split('___')
+  return `<li>${q.mode?`<b>${esc(q.mode)}</b> `:''}<span dir="${section.kind==='matching'?'rtl':'ltr'}" class="paper-sentence">${esc(before)}${after!==undefined?blank(i)+esc(after):' '+blank(i,section.kind==='matching')}</span></li>`
+ }).join('')}</ol></section>`).join('')
+ page(`<section class="box stack sample-sheet"><div class="row"><div><h1>מבחן לדוגמה</h1>
+ <p>${esc(exam.name)} • ${questions.length} שאלות</p></div>
+ <button type="button" class="paper-controls" onclick="window.print()">הדפסת טופס המבחן</button></div>
+ <p class="paper-identification">שם ______________________ &nbsp; תאריך ______________</p>
+ <form id="sample-paper" class="stack">${worksheet??questions.map((q,i)=>`<fieldset class="paper-question">
+ <legend>שאלה ${i+1}</legend>
+ <p>${q.mode}</p><bdi class="paper-prompt">${esc(q.prompt)}</bdi>
+ <div class="fields paper-options">${(q.options??=optionsFor(q.x,q.spell)).map(text=>`<label>
+ <input type="radio" name="question-${i}" value="${esc(text)}" ${paperAnswers[i]===text?'checked':''}><span class="paper-circle" aria-hidden="true"></span><bdi>${esc(text)}</bdi></label>`).join('')}</div>
+ </fieldset>`).join('')}
+ <div class="row paper-controls"><button class="primary">הגשת מבחן</button><button type="button" id="pause-paper">סיום וסיכום</button></div></form></section>`,-1)
+ $('#pause-paper').onclick=()=>{
+  const answers=new FormData($('#sample-paper'))
+  session.paperAnswers=questions.map((_,i)=>answers.get('question-'+i)||'')
+  const answered=session.paperAnswers.filter(value=>value.trim()).length
+  savePausedTest(session)
+  page(`<section class="box stack"><h1>המבחן נשמר להמשך</h1><p>ענית על ${answered} מתוך ${questions.length} שאלות.</p>
+  <div class="wrap"><button class="primary" onclick="resumeTest('sample')">המשך המבחן</button><button onclick="home()">חזרה לבית</button></div></section>`)
+ }
+ $('#sample-paper').onsubmit=event=>{
+  event.preventDefault()
+  const answers=new FormData(event.currentTarget)
+  session.results=questions.map((q,i)=>{
+   const val=answers.get('question-'+i)||''
+   const ok=Boolean(val)&&q.answer.split('/').some(answer=>norm(answer)===norm(val))
+   return {q,val,ok,number:i+1}
+  })
+  finish()
+ }
+}
+function multiple(words=exam.words,reverse=false,retry=null,sample=false){
+ const key=sample?'sample':retry?'retry':choiceKey(reverse)
+ if(resumeTest(key))return
+ const offset=Math.random()<0.5?0:1
+ const directions=reverse==='mixed'?shuffle(words.map((_,i)=>(i+offset)%2===0)):null
+ const questions=retry?shuffle(retry):shuffle(words).map((x,i)=>(directions?directions[i]:reverse)?{
+  x,prompt:x.he,answer:x.w,spell:true,mode:'בחר את הביטוי הנכון באנגלית'
+ }:({
+  x,prompt:x.w,answer:x.he,he:true,mode:'בחר את הפירוש הנכון בעברית'
+ }))
+ session={key,multiple:true,reverse,sample,questions,results:[]}
+ if(sample)showSampleExam()
+ else ask()
+}
+function optionsFor(x,reverse=false){
+ const meanings=item=>item.he.split('/').map(v=>v.trim()).filter(Boolean)
+ const key=v=>norm(v).replace(/[֑-ׇ]/g,'')
+ const used=new Set(meanings(x).map(key))
+ const options=[reverse?x.w:meanings(x)[0]]
+ const seenWords=new Set([norm(x.w)])
+ for(const other of [...shuffle(exam.words),...shuffle(Object.values(lex))]){
+  const choices=meanings(other)
+  if(seenWords.has(norm(other.w))||!choices.length||choices.some(v=>used.has(key(v))))continue
+  seenWords.add(norm(other.w))
+  options.push(reverse?other.w:choices[0])
+  choices.forEach(v=>used.add(key(v)))
+  if(options.length===4)break
+ }
+ return shuffle(options)
+}
+function start(bonus=false){
+ const key=exam.idioms?'idioms':exam.dictation?'dictation':'daily'
+ if(!bonus&&resumeTest(key))return
+ if(exam.idioms){
+  const words=exam.words
+  const choices=(answer,key)=>shuffle([answer,...shuffle([...new Set(words.map(word=>word[key]))].filter(value=>value!==answer)).slice(0,3)])
+  const questions=words.flatMap(x=>{
+   const completion=idiomExamples.get(x.w)
+   const meaning={x,prompt:x.w,answer:x.he,mode:'בחרו את פירוש הביטוי',options:choices(x.he,'he')}
+   return completion?[meaning,{x,prompt:completion,answer:x.w,mode:'בחרו את הביטוי שמשלים את המשפט',options:choices(x.w,'w')}]:[meaning]
+  })
+  session={key,multiple:true,idioms:true,questions:shuffle(questions),results:[]}
+  ask()
+  return
+ }
+ if(exam.dictation){
+  const language=exam.dictation
+  const questions=shuffle(exam.words).map(x=>({x,answer:x.w,mode:'הקשיבו וכתבו את המילה'}))
+  session={key,dictation:language,questions,results:[]}
+  ask()
+  return
+ }
+ const words=bonus?exam.words:plan(), bank=shuffle(words.filter(x=>x.context).map(x=>x.w))
+ const translation=words.map(x=>({x,prompt:x.w,answer:x.he,mode:'כתוב את הפירוש בעברית',he:true}))
+ const spelling=words.map(x=>({x,prompt:x.he,answer:x.w,mode:'כתוב את המילה באנגלית',spell:true}))
+ const contexts=shuffle(words.filter(x=>x.context)).map((x,i)=>({x,mode:'השלם את המשפט בצורה המתאימה',bank,...sentence(x,exam.times[(i+exam.history.length)%exam.times.length])}))
+ session={key,bonus,questions:bonus?shuffle([...translation,...spelling]):[...translation,...contexts,...spelling],results:[],end:Date.now()+(bonus?60000:600000)}
+ ask()
+}
+function ask(){
+ const s=session
+ if(s.results.length===s.questions.length&&!s.bonus)return finish()
+ const q=s.questions[s.results.length%s.questions.length]
+ const example=s.dictation||s.idioms?'':exampleFor(q.x)
+ const masked=q.spell&&example?example.replace(new RegExp('\\b'+q.x.w+'\\b','ig'),'___'):''
+ const hint=q.he?example:masked!==example?masked:''
+ page(`<section class="box stack"><div class="row"><h2>${s.idioms?'ניבים וביטויים · מבחן אמריקאי':s.dictation?'הכתבה ב'+dictationLanguages[s.dictation]:s.reverse==='mixed'?'תרגול אמריקאי מעורב':s.multiple?'תרגול אמריקאי':s.bonus?'⚡ אתגר 60 השניות':'תרגול יומי'}</h2><span id="clock" dir="ltr"></span></div>
+ <div>${s.bonus?'תשובות נכונות: '+s.results.filter(r=>r.ok).length:'שאלה '+(s.results.length+1)+' מתוך '+s.questions.length}${bar(s.bonus?100:s.results.length/s.questions.length*100)}</div>
+ <b>${q.mode}</b>
+ ${q.bank?`<div class="wrap" dir="ltr">${q.bank.map(w=>`<bdi class="chip">${esc(w)}</bdi>`).join('')}</div>`:''}
+ ${s.dictation?`<div class="question" id="dictation-player">${speakButton(q.x.w,s.dictation)}
+ ${canSpeak()?'':'<p class="bad">הדפדפן הזה לא תומך בהקראה.</p>'}</div>`:
+ `<div dir="${s.idioms||q.spell?'rtl':'ltr'}" class="question">${esc(q.prompt)}</div>`}
+ ${q.he?speakButton(q.x.w):''}
+ ${hint&&!s.bonus?`<details><summary>💡 רמז – משפט לדוגמה</summary><div dir="ltr">${esc(hint)}</div></details>`:''}
+ <form class="stack" id="check"><input aria-label="תשובה" id="answer" dir="${q.he||s.dictation==='he'?'rtl':'ltr'}" spellcheck="false" autocomplete="off" placeholder="${q.he||s.dictation?'התשובה שלך':'Your answer'}"><div class="row"><button class="primary">בדיקה</button><b role="status" id="feedback"></b><button type="button" id="skip">לא יודע</button></div></form>
+ <div id="answer-review" hidden></div>
+ <button class="plain" onclick="finish()">סיום וסיכום</button></section>`,-1)
+ const tick=()=>{
+ let n=Math.max(0,Math.ceil((s.end-Date.now())/1000))
+ $('#clock').textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0')
+ if(!n){if(s.bonus)finish();else{$('#clock').textContent='אפשר לסיים או להמשיך';clearInterval(timer)}}
+ }
+ if(s.multiple){
+  const form=$('#check')
+  form.querySelector('.primary').remove()
+  $('#answer').type='hidden'
+  const grid=document.createElement('div')
+  grid.className='fields choices'
+  for(const text of (q.options??=optionsFor(q.x,q.spell))){
+   const button=document.createElement('button')
+   button.dir=q.spell&&!s.idioms?'ltr':'rtl'
+   button.type='button'
+   button.textContent=text
+   button.onclick=()=>{
+    if($('#answer').disabled)return
+    $('#answer').value=text
+    check(false,button)
+   }
+   grid.append(button)
+  }
+  form.prepend(grid)
+ }else if(!s.dictation){timer=setInterval(tick,200);tick()}
+ if(!session)return
+ if(!s.multiple){
+  $('#answer').value=s.pendingAnswer||''
+  delete s.pendingAnswer
+  $('#answer').focus()
+ }
+ function check(skip,selected){
+ if($('#answer').disabled)return
+ if(s.bonus&&Date.now()>=s.end)return finish()
+ const val=skip?'':$('#answer').value.trim()
+ if(!skip&&!val)return
+ const alternatives=(s.idioms?[q.answer]:q.answer.split('/')).map(norm)
+ if(q.answer==='learned')alternatives.push('learnt')
+ if(q.answer==='traveled')alternatives.push('travelled')
+ if(q.answer==='am traveling')alternatives.push('am travelling')
+ const ok=!!val&&(s.dictation?dictationKey(val)===dictationKey(q.answer):alternatives.includes(norm(val)))
+ s.results.push({q,val,ok});$('#answer').disabled=true
+ document.querySelectorAll('#check button').forEach(button=>button.disabled=true)
+ document.querySelectorAll('.choices button').forEach(button=>{
+  if(alternatives.includes(norm(button.textContent)))button.classList.add('right')
+  else if(button===selected)button.classList.add('incorrect')
+ })
+ $('#feedback').innerHTML=ok?'<span>✓ נכון</span>':'<span class="bad">✕ לא נכון</span>'
+ beep(ok)
+ animateAnswer(ok)
+ if(ok){setTimeout(()=>{if(session===s)ask()},s.bonus?310:700);return}
+ const review=$('#answer-review')
+ review.hidden=false
+ review.innerHTML=`<p>התשובה הנכונה: <bdi class="good">${esc(q.answer)}</bdi> ${speakButton(q.x.w,s.idioms?'he':s.dictation)}</p>
+ ${example?`<p dir="ltr">${esc(example)}</p>`:''}
+ <button type="button" class="primary" id="next-question">${!s.bonus&&s.results.length===s.questions.length?'לסיכום':'לשאלה הבאה'}</button>`
+ $('#next-question').onclick=ask
+ $('#next-question').focus()
+ }
+ $('#check').onsubmit=e=>{e.preventDefault();check(false)};$('#skip').onclick=()=>check(true)
+ if(s.dictation)$('#dictation-player .pronounce').click()
+}
+function finish(){
+ const s=session;if(!s)return
+ const r=s.results
+ const paused=Boolean(s.key&&!s.bonus&&!s.sample&&r.length<s.questions.length)
+ if(paused){
+  const input=$('#answer')
+  if(!s.multiple&&input&&!input.disabled)s.pendingAnswer=input.value
+  if(s.end!==undefined)s.remainingMs=Math.max(0,s.end-Date.now())
+ }
+ session=null;clearInterval(timer)
+ if(!r.length&&!paused)return home()
+ const bad=r.filter(x=>!x.ok),correct=r.length-bad.length,score=r.length?Math.round(correct/r.length*100):0,old=level(),record=correct>exam.best
+ const earned=(correct-(s.creditedCorrect||0))*pointsPerAnswer
+ s.creditedCorrect=correct
+ data.xp+=earned
+ if(paused)savePausedTest(s)
+ else if(s.key&&!s.bonus&&exam.pausedTests)delete exam.pausedTests[s.key]
+ if(paused){
+  page(`<section class="box stack"><h1>סיכום ביניים</h1>
+  <p>התקדמת ב־${r.length} מתוך ${s.questions.length} שאלות. תשובות נכונות: ${correct}.${r.length?' דיוק: '+score+'%.':''}</p>
+  <p>${earned===1?'נוספה נקודה אחת':'נוספו '+earned+' נקודות'}</p>
+  <div class="wrap"><button class="primary" onclick="resumeTest('${s.key}')">המשך המבחן</button><button onclick="home()">חזרה לבית</button></div></section>`)
+  return
+ }
+ if(s.bonus)exam.best=Math.max(correct,exam.best)
+ else if(s.sample){(exam.sampleHistory??=[]).push({date:day(),score})}
+ else if(s.multiple&&!s.idioms){(exam.choiceHistory??=[]).push({date:day(),score})}
+ else{
+ if(exam.seen.length===exam.words.length&&!exam.wrong.length&&r.length===s.questions.length)
+ exam.reviewOffset=(exam.reviewOffset||0)+new Set(r.map(x=>x.q.x.w)).size
+ for(const w of new Set(r.map(x=>x.q.x.w))){
+ const done=r.filter(x=>x.q.x.w===w)
+ if(done.some(x=>!x.ok)){if(!exam.wrong.includes(w))exam.wrong.push(w)}
+ if(done.length===s.questions.filter(x=>x.x.w===w).length){
+ if(!exam.seen.includes(w))exam.seen.push(w)
+ if(done.every(x=>x.ok))exam.wrong=exam.wrong.filter(y=>y!==w)
+ }
+ }
+ exam.history.push({date:day(),score})
+ }
+ save()
+ page(`<section class="box stack"><div class="center"><h1>${s.sample?'תוצאות מבחן לדוגמה':s.bonus?(record?'שיא אישי חדש!':'סיכום האתגר'):'סיכום התרגול'}</h1><span class="big">${score}% דיוק</span><p>${correct} תשובות נכונות מתוך ${r.length} • ${earned===1?'נוספה נקודה אחת':'נוספו '+earned+' נקודות'}</p><b>${s.bonus?'שיא אישי: '+exam.best:diff(s.sample?exam.sampleHistory:s.multiple&&!s.idioms?exam.choiceHistory:exam.history)}</b></div>
+ <div class="row"><button onclick="home()">חזרה לבית</button>${s.dictation?'<button class="primary" onclick="start()">הכתבה נוספת</button>':s.idioms?'<button class="primary" onclick="start()">מבחן נוסף</button>':'<button class="primary" onclick="start(true)">⚡ אתגר 60 השניות</button>'}</div>
+ ${s.multiple&&!s.idioms?`<div class="wrap"><button id="again">סבב נוסף</button>${bad.length&&!s.sections?'<button id="retry">תרגול חוזר של הטעויות</button>':''}</div>`:''}
+ <h2>${bad.length?'נלמד מהטעויות':'כל התשובות נכונות!'}</h2>
+ ${bad.map(({q,val,number})=>`<div class="item">${number?`<b>שאלה ${number}</b> · `:''}<bdi>${esc(q.prompt)}</bdi><p>ענית <bdi class="bad">${esc(val||'דילגתי')}</bdi> • התשובה הנכונה <bdi class="good">${esc(q.reviewAnswer?`${q.answer}. ${q.reviewAnswer}`:q.answer)}</bdi></p>
+ ${q.why?`<div>${esc(q.why)}</div>`:''}
+ ${q.x?`<p><bdi>${esc(q.x.w)}</bdi>${q.x.he?' — '+esc(q.x.he):''} ${speakButton(q.x.w,s.idioms?'he':s.dictation)}</p>`:''}
+ ${!s.dictation&&!s.idioms&&q.x&&exampleFor(q.x)?`<p dir="ltr">${esc(exampleFor(q.x))}</p>`:''}</div>`).join('')}</section>`,-1)
+ if(s.multiple&&!s.idioms)$('#again').onclick=s.sample?prepareSampleExam:()=>multiple(exam.words,s.reverse)
+ if(s.multiple&&!s.idioms&&bad.length&&!s.sections)$('#retry').onclick=()=>multiple(exam.words,s.reverse,bad.map(r=>r.q))
+ if(level()>old){
+ const dialog=$('dialog'),n=level(),reward=unlockedSkins()
+ dialog.innerHTML=`<div class="spin">🏅</div><h1>עלית לרמה ${n}!</h1>
+ <p>${n-old===1?'נפתח סקין חדש לדמות':'נפתחו '+(n-old)+' סקינים חדשים לדמות'} ${skinPreview(reward)}</p>
+ ${bar(levelProgress()/pointsPerLevel*100)}<div class="wrap skin-actions"><button type="button" id="equip-reward">בחירת ${skinName(reward)}</button><button class="primary" id="close-reward">המשך לסיכום</button></div>`
+ $('#equip-reward').onclick=()=>{equipSkin(reward);dialog.close()}
+ $('#close-reward').onclick=()=>dialog.close()
+ dialog.showModal()
+ }
+}
+renderSkin()
+home()
+
+</script>
+</html>
